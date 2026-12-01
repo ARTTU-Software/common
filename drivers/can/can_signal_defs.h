@@ -841,4 +841,104 @@ typedef struct {
     uint16_t Reserved_Feedback; /* start_bit=55; length=16; factor=1.0; offset=0.0; unit="raw" */
 } can_msg_TC_Charger_Feedback_t;
 
+#define CAN_MSG_TTRL_TEMPERATURE_ID 192U
+#define CAN_MSG_TTRL_TEMPERATURE_DLC 8U
+#define CAN_MSG_TTRL_TEMPERATURE_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_TTRL_TEMPERATURE_SIG_TT_RL_ZONE1_FACTOR 0.1f
+
+#define CAN_MSG_TTRL_TEMPERATURE_SIG_TT_RL_ZONE2_FACTOR 0.1f
+
+#define CAN_MSG_TTRL_TEMPERATURE_SIG_TT_RL_ZONE3_FACTOR 0.1f
+
+#define CAN_MSG_TTRL_TEMPERATURE_SIG_TT_RL_ZONE4_FACTOR 0.1f
+
+#define CAN_MSG_TTRL_TEMPERATURE_SIG_TT_RL_STATUS_FACTOR 1.0f
+
+typedef struct {
+    float TT_RL_Zone1; /* start_bit=7; length=8; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RL_Zone2; /* start_bit=15; length=8; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RL_Zone3; /* start_bit=23; length=8; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RL_Zone4; /* start_bit=31; length=8; factor=0.1; offset=0.0; unit="degC" */
+    uint8_t TT_RL_status; /* start_bit=39; length=8; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_TTRL_Temperature_t;
+
+#define CAN_MSG_TTRR_TEMPERATURE_ID 193U
+#define CAN_MSG_TTRR_TEMPERATURE_DLC 8U
+#define CAN_MSG_TTRR_TEMPERATURE_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_TTRR_TEMPERATURE_SIG_TYRE_TEMP_RR_FACTOR 0.1f
+
+typedef struct {
+    float Tyre_Temp_RR; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+} can_msg_TTRR_Temperature_t;
+
+#define CAN_MSG_TTRR_SOFTWARE_STATUS_ID 203U
+#define CAN_MSG_TTRR_SOFTWARE_STATUS_DLC 8U
+#define CAN_MSG_TTRR_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_TTRR_SOFTWARE_STATUS_SIG_TTRR_CURRENT_STATE_FACTOR 1.0f
+
+#define CAN_MSG_TTRR_SOFTWARE_STATUS_SIG_TTRR_PREVIOUS_REASON_FACTOR 1.0f
+
+#define CAN_MSG_TTRR_SOFTWARE_STATUS_SIG_TTRR_NEXT_STATE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t TTRR_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t TTRR_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t TTRR_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_TTRR_Software_Status_t;
+
+#define CAN_MSG_TTFL_TEMPERATURE_ID 194U
+#define CAN_MSG_TTFL_TEMPERATURE_DLC 8U
+#define CAN_MSG_TTFL_TEMPERATURE_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_TTFL_TEMPERATURE_SIG_TYRE_TEMP_FL_FACTOR 0.1f
+
+typedef struct {
+    float Tyre_Temp_FL; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+} can_msg_TTFL_Temperature_t;
+
+#define CAN_MSG_TTFL_SOFTWARE_STATUS_ID 204U
+#define CAN_MSG_TTFL_SOFTWARE_STATUS_DLC 8U
+#define CAN_MSG_TTFL_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_TTFL_SOFTWARE_STATUS_SIG_TTFL_CURRENT_STATE_FACTOR 1.0f
+
+#define CAN_MSG_TTFL_SOFTWARE_STATUS_SIG_TTFL_PREVIOUS_REASON_FACTOR 1.0f
+
+#define CAN_MSG_TTFL_SOFTWARE_STATUS_SIG_TTFL_NEXT_STATE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t TTFL_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t TTFL_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t TTFL_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_TTFL_Software_Status_t;
+
+#define CAN_MSG_TTFR_TEMPERATURE_ID 195U
+#define CAN_MSG_TTFR_TEMPERATURE_DLC 8U
+#define CAN_MSG_TTFR_TEMPERATURE_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_TTFR_TEMPERATURE_SIG_TYRE_TEMP_FR_FACTOR 0.1f
+
+typedef struct {
+    float Tyre_Temp_FR; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+} can_msg_TTFR_Temperature_t;
+
+#define CAN_MSG_TTFR_SOFTWARE_STATUS_ID 205U
+#define CAN_MSG_TTFR_SOFTWARE_STATUS_DLC 8U
+#define CAN_MSG_TTFR_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_TTFR_SOFTWARE_STATUS_SIG_TTFR_CURRENT_STATE_FACTOR 1.0f
+
+#define CAN_MSG_TTFR_SOFTWARE_STATUS_SIG_TTFR_PREVIOUS_REASON_FACTOR 1.0f
+
+#define CAN_MSG_TTFR_SOFTWARE_STATUS_SIG_TTFR_NEXT_STATE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t TTFR_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t TTFR_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t TTFR_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_TTFR_Software_Status_t;
+
 #endif /* INC_CAN_SIGNAL_DEFS_H */
