@@ -1,0 +1,167 @@
+{
+  "name": "arttu-can-flash",
+  "displayName": "ArtTU CAN Flash",
+  "description": "Build and flash ArtTU STM32 boards over the car's CAN bus (OTA bootloader) with the CAN adapter of your choice.",
+  "version": "0.1.0",
+  "publisher": "arttu-software",
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ARTTU-Software/common.git",
+    "directory": "tools/vscode-can-flash"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["stm32", "can", "ota", "bootloader", "flash"],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/ota/tools/ota_flash.py"
+  ],
+  "contributes": {
+    "commands": [
+      { "command": "arttuCan.buildAndFlash", "title": "Build and flash over CAN", "category": "ArtTU", "icon": "$(zap)" },
+      { "command": "arttuCan.flash", "title": "Flash over CAN without building", "category": "ArtTU" },
+      { "command": "arttuCan.flashCatch", "title": "Flash over CAN, catching the bootloader at power-up", "category": "ArtTU" },
+      { "command": "arttuCan.flashAll", "title": "Build and flash every target of this repo", "category": "ArtTU" },
+      { "command": "arttuCan.selectAdapter", "title": "Select CAN adapter", "category": "ArtTU", "icon": "$(plug)" },
+      { "command": "arttuCan.selectTarget", "title": "Select flash target", "category": "ArtTU" },
+      { "command": "arttuCan.scan", "title": "Scan CAN bus for nodes", "category": "ArtTU", "icon": "$(refresh)" },
+      { "command": "arttuCan.info", "title": "Show bootloader info", "category": "ArtTU" },
+      { "command": "arttuCan.enterBootloader", "title": "Enter bootloader", "category": "ArtTU" },
+      { "command": "arttuCan.reset", "title": "Start application", "category": "ArtTU" },
+      { "command": "arttuCan.flashNode", "title": "Build and flash this node", "category": "ArtTU" },
+      { "command": "arttuCan.cancel", "title": "Cancel CAN operation", "category": "ArtTU" },
+      { "command": "arttuCan.showLog", "title": "Show CAN flash log", "category": "ArtTU" },
+      { "command": "arttuCan.installDependencies", "title": "Install Python packages for CAN flashing", "category": "ArtTU" }
+    ],
+    "keybindings": [
+      { "command": "arttuCan.buildAndFlash", "key": "ctrl+alt+u", "mac": "cmd+alt+u", "when": "arttuCan.active" }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "arttuCan",
+        "required": ["task"],
+        "properties": { "task": { "type": "string", "description": "Configure or build step run before flashing." } }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "arttuCan", "title": "ArtTU CAN", "icon": "media/can.svg" }
+      ]
+    },
+    "views": {
+      "arttuCan": [
+        { "id": "arttuCan.nodes", "name": "CAN nodes" }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "arttuCan.nodes",
+        "contents": "Pick the CAN adapter plugged into this computer, then scan the bus.\n[Select CAN adapter](command:arttuCan.selectAdapter)\n[Scan bus](command:arttuCan.scan)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "arttuCan.scan", "when": "view == arttuCan.nodes", "group": "navigation@1" },
+        { "command": "arttuCan.selectAdapter", "when": "view == arttuCan.nodes", "group": "navigation@2" },
+        { "command": "arttuCan.buildAndFlash", "when": "view == arttuCan.nodes", "group": "navigation@0" }
+      ],
+      "view/item/context": [
+        { "command": "arttuCan.flashNode", "when": "view == arttuCan.nodes && viewItem == node.target", "group": "1_flash@1" },
+        { "command": "arttuCan.info", "when": "view == arttuCan.nodes && viewItem =~ /^node/", "group": "2_node@1" },
+        { "command": "arttuCan.enterBootloader", "when": "view == arttuCan.nodes && viewItem =~ /^node/", "group": "2_node@2" },
+        { "command": "arttuCan.reset", "when": "view == arttuCan.nodes && viewItem =~ /^node/", "group": "2_node@3" }
+      ],
+      "commandPalette": [
+        { "command": "arttuCan.flashNode", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "ArtTU CAN Flash",
+      "properties": {
+        "arttuCan.targets": {
+          "type": "array",
+          "scope": "resource",
+          "markdownDescription": "Nodes this repository builds firmware for. Commit this in `.vscode/settings.json`. One entry for most boards; Gateway and GI list one per side, each with the CMake build preset that builds that side.",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": ["node"],
+            "properties": {
+              "node": { "type": "string", "enum": ["ECU", "GF", "GR", "GIL", "GIR", "DASH", "TELEM", "LVSOC", "PDM", "TEMP"] },
+              "preset": { "type": "string", "description": "CMake build preset. Empty: the active CMake Tools preset." },
+              "binary": { "type": "string", "description": "Image to flash. Empty: the .bin next to the .elf in the preset's build directory. ${workspaceFolder} and ${buildDir} are expanded." }
+            }
+          },
+          "examples": [
+            [{ "node": "ECU" }],
+            [{ "node": "GF", "preset": "Debug-GF" }, { "node": "GR", "preset": "Debug-GR" }]
+          ]
+        },
+        "arttuCan.adapter": {
+          "type": ["object", "null"],
+          "scope": "machine",
+          "default": null,
+          "markdownDescription": "CAN adapter on this computer (set with **ArtTU: Select CAN adapter**). Machine setting: never committed with the repo.",
+          "properties": {
+            "interface": { "type": "string", "description": "python-can interface: slcan, pcan, gs_usb, kvaser, socketcan, ..." },
+            "channel": { "type": "string", "description": "python-can channel: COM6, /dev/tty.usbmodem1, PCAN_USBBUS1, can0, ... or 'auto' for a CANable" },
+            "args": { "type": "object", "description": "Extra python-can Bus arguments (e.g. gs_usb index)." }
+          }
+        },
+        "arttuCan.bitrate": {
+          "type": "number",
+          "default": 500000,
+          "scope": "resource",
+          "description": "CAN bitrate in bit/s."
+        },
+        "arttuCan.buildBeforeFlash": {
+          "type": "boolean",
+          "default": true,
+          "description": "Build the target's CMake preset before flashing."
+        },
+        "arttuCan.requireImageTag": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "markdownDescription": "Refuse images without an `OTA_IMAGE_TAG_DEFINE()` board tag. Turn on once every board defines the tag."
+        },
+        "arttuCan.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Python interpreter with python-can. Empty: the Python extension's selected interpreter, else python3/python on PATH."
+        },
+        "arttuCan.toolPath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "Path to `ota_flash.py`. Empty: the repo's own copy in the common submodule (`Drivers/common/ota/tools/ota_flash.py`), so the tool always matches the bootloader that repo was built with."
+        },
+        "arttuCan.cmakePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "CMake executable for builds outside CMake Tools (other presets than the active one). Empty: `cmake.cmakePath`, else `cmake`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "lint": "tsc -p . --noEmit",
+    "test": "npm run compile && node --test \"out/test/*.test.js\"",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}
