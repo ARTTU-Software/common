@@ -867,27 +867,23 @@ typedef struct {
 #define CAN_MSG_TTRR_TEMPERATURE_DLC 8U
 #define CAN_MSG_TTRR_TEMPERATURE_CYCLE_TIME_MS 0U
 
-#define CAN_MSG_TTRR_TEMPERATURE_SIG_TYRE_TEMP_RR_FACTOR 0.1f
+#define CAN_MSG_TTRR_TEMPERATURE_SIG_TT_RR_ZONE1_FACTOR 0.1f
+
+#define CAN_MSG_TTRR_TEMPERATURE_SIG_TT_RR_ZONE2_FACTOR 0.1f
+
+#define CAN_MSG_TTRR_TEMPERATURE_SIG_TT_RR_ZONE3_FACTOR 0.1f
+
+#define CAN_MSG_TTRR_TEMPERATURE_SIG_TT_RR_ZONE4_FACTOR 0.1f
+
+#define CAN_MSG_TTRR_TEMPERATURE_SIG_TT_RR_STATUS_FACTOR 0.1f
 
 typedef struct {
-    float Tyre_Temp_RR; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RR_Zone1; /* start_bit=7; length=8; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RR_Zone2; /* start_bit=15; length=8; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RR_Zone3; /* start_bit=23; length=8; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RR_Zone4; /* start_bit=31; length=8; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RR_status; /* start_bit=39; length=8; factor=0.1; offset=0.0; unit="degC" */
 } can_msg_TTRR_Temperature_t;
-
-#define CAN_MSG_TTRR_SOFTWARE_STATUS_ID 203U
-#define CAN_MSG_TTRR_SOFTWARE_STATUS_DLC 8U
-#define CAN_MSG_TTRR_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_TTRR_SOFTWARE_STATUS_SIG_TTRR_CURRENT_STATE_FACTOR 1.0f
-
-#define CAN_MSG_TTRR_SOFTWARE_STATUS_SIG_TTRR_PREVIOUS_REASON_FACTOR 1.0f
-
-#define CAN_MSG_TTRR_SOFTWARE_STATUS_SIG_TTRR_NEXT_STATE_FACTOR 1.0f
-
-typedef struct {
-    uint8_t TTRR_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t TTRR_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t TTRR_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
-} can_msg_TTRR_Software_Status_t;
 
 #define CAN_MSG_TTFL_TEMPERATURE_ID 194U
 #define CAN_MSG_TTFL_TEMPERATURE_DLC 8U

@@ -80,7 +80,6 @@ typedef struct {
 typedef struct {
     can_msg_TTRL_Temperature_t TTRL_Temperature;
     can_msg_TTRR_Temperature_t TTRR_Temperature;
-    can_msg_TTRR_Software_Status_t TTRR_Software_Status;
     can_msg_TTFL_Temperature_t TTFL_Temperature;
     can_msg_TTFL_Software_Status_t TTFL_Software_Status;
     can_msg_TTFR_Temperature_t TTFR_Temperature;

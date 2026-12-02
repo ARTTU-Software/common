@@ -282,12 +282,11 @@ BO_ 192 TTRL_Temperature: 8 Tyre_Temp
  SG_ TT_RL_status : 39|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
 
 BO_ 193 TTRR_Temperature: 8 Tyre_Temp
- SG_ Tyre_Temp_RR : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
-
-BO_ 203 TTRR_Software_Status: 8 Tyre_Temp
- SG_ TTRR_Current_State : 7|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ TTRR_Previous_Reason : 15|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ TTRR_Next_State : 23|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ TT_RR_Zone1 : 7|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
+ SG_ TT_RR_Zone2 : 15|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
+ SG_ TT_RR_Zone3 : 23|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
+ SG_ TT_RR_Zone4 : 31|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
+ SG_ TT_RR_status : 39|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
 
 BO_ 194 TTFL_Temperature: 8 Tyre_Temp
  SG_ Tyre_Temp_FL : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
