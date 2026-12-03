@@ -1,4 +1,4 @@
-# ArtTU CAN Flash (VS Code extension)
+# ART TU CAN Flash (VS Code extension)
 
 Build a board's firmware and flash it over the car's CAN bus from VS Code, with
 whatever CAN adapter you have: CANable (slcan), PCAN-USB, candleLight (gs_usb),
@@ -16,8 +16,8 @@ protocol implementation (tested in `common/ota/tools/test`).
 | Status bar `$(plug) CANable (COM6)` | adapter on this computer; click to change |
 | Status bar `$(circuit-board) ECU` | node this repo flashes; click to change (Gateway/GI: pick the side) |
 | Status bar `$(zap) Flash`, `Ctrl+Alt+U` / `Cmd+Alt+U` | build the CMake preset, then flash the `.bin` over CAN |
-| Activity bar, **ArtTU CAN** | nodes that answered the last scan; right-click for Info, Enter bootloader, Start application, Build and flash |
-| Command palette, `ArtTU:` | everything above, plus *Flash without building*, *Flash, catching the bootloader at power-up*, *Build and flash every target* |
+| Activity bar, **ART TU CAN** | nodes that answered the last scan; right-click for Info, Enter bootloader, Start application, Build and flash |
+| Command palette, `ART TU:` | everything above, plus *Flash without building*, *Flash, catching the bootloader at power-up*, *Build and flash every target* |
 
 During a flash the notification shows bytes, KB/s and a Cancel button. Cancel
 tells the node to abort; it stays in its bootloader (safe) until you flash
@@ -51,15 +51,35 @@ The board's app must use `ota_add_app()` from `common/ota/ota.cmake` (it writes
 ## Set up a computer (once)
 
 1. Install the extension: `code --install-extension arttu-can-flash-<version>.vsix`.
-2. *ArtTU: Install Python packages for CAN flashing* (runs `pip install -r ota/tools/requirements.txt`
-   in the interpreter the Python extension has selected, or `arttuCan.pythonPath`).
-3. *ArtTU: Select CAN adapter*. Adapters it cannot see are listed with what is missing:
+2. Have Python 3.9 or newer installed (python.org, Homebrew, or the Microsoft Store).
+
+That's it. Nothing else to install or configure:
+
+- **Python packages**: on first use the extension creates its own Python environment
+  (in VS Code's storage for the extension, not in any repo) and installs
+  `ota/tools/requirements.txt` into it. That takes a minute once; after that it is
+  reused, and updated by itself when the requirements change. If it ever breaks:
+  *ART TU: Reinstall Python environment for CAN flashing*. To use your own
+  interpreter instead, set `arttuCan.pythonPath`.
+- **Adapter**: with exactly one CANable plugged in, it is used without asking and
+  saved as "the CANable" (`channel: auto`), so plugging it into another USB port
+  (COM6 becomes COM7) changes nothing. If the saved adapter is gone and a single
+  CANable is plugged in, the extension switches to it by itself. Otherwise the
+  picker opens: CANables show at once, PCAN/Kvaser/candleLight within ~2 s, the
+  refresh button searches again after you plug something in.
+
+Adapters it cannot use are listed with the reason:
 
 | Adapter | Windows | macOS | Linux |
 |---|---|---|---|
 | CANable (slcan) | none (COM port) | none | none |
-| candleLight (gs_usb) | WinUSB driver via Zadig, pyusb | `brew install libusb`, pyusb | use `socketcan` |
+| candleLight (gs_usb) | WinUSB driver via Zadig | `brew install libusb` | use `socketcan` |
 | PCAN-USB | PEAK driver (PCAN-Basic) | PCBUSB library (mac-can.com) | use `socketcan` (peak_usb) |
+
+**macOS and PCAN**: the PCBUSB installer leaves the library marked as downloaded
+(quarantined). macOS then refuses to load it from Python, after a slow check and a
+warning. The picker says so and shows the one-time fix:
+`sudo xattr -d com.apple.quarantine /usr/local/lib/libPCBUSB.<version>.dylib`.
 
 The adapter is a machine setting (`arttuCan.adapter`), never committed.
 
@@ -87,7 +107,7 @@ The adapter is a machine setting (`arttuCan.adapter`), never committed.
 | `arttuCan.bitrate` | repo | 500000 |
 | `arttuCan.buildBeforeFlash` | any | true |
 | `arttuCan.requireImageTag` | repo | false |
-| `arttuCan.pythonPath` | machine | Python extension's interpreter, else `python3` / `py -3` |
+| `arttuCan.pythonPath` | machine | empty: the extension's own environment |
 | `arttuCan.toolPath` | repo | `Drivers/common/ota/tools/ota_flash.py` |
 | `arttuCan.cmakePath` | machine | `cmake.cmakePath`, else `cmake` |
 

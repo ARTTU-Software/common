@@ -1,5 +1,5 @@
 /**
- * ArtTU CAN Flash: build and flash STM32 boards over CAN from VS Code.
+ * ART TU CAN Flash: build and flash STM32 boards over CAN from VS Code.
  *
  * All CAN work is done by the repo's own common/ota/tools/ota_flash.py
  * (python-can), driven through its --json event stream. This file is UI:
@@ -9,7 +9,7 @@
 import * as path from "path";
 import * as vscode from "vscode";
 import { BuildError, FlashTarget, buildTarget, isStale, readTargets, resolveImage, targetLabel } from "./build";
-import { SetupError, activeFolder, locateTool } from "./env";
+import { SetupError, activeFolder, initPythonEnv, locateTool, resetManagedPython, usesOwnPython } from "./env";
 import { ACTION_LABELS, FixAction, explainError } from "./messages";
 import { NodesView } from "./nodes";
 import {
@@ -40,17 +40,18 @@ const status: { adapter?: vscode.StatusBarItem; target?: vscode.StatusBarItem; f
 let warnedUntagged = false;
 
 export function activate(context: vscode.ExtensionContext): void {
-    output = vscode.window.createOutputChannel("ArtTU CAN");
+    output = vscode.window.createOutputChannel("ART TU CAN");
     runner = new ToolRunner((line) => output.appendLine(line));
+    initPythonEnv(context, (line) => output.appendLine(line));
     nodesView = new NodesView();
     state = context.workspaceState;
 
     status.flash = vscode.window.createStatusBarItem("arttuCan.flash", vscode.StatusBarAlignment.Left, 50);
     status.target = vscode.window.createStatusBarItem("arttuCan.target", vscode.StatusBarAlignment.Left, 51);
     status.adapter = vscode.window.createStatusBarItem("arttuCan.adapter", vscode.StatusBarAlignment.Left, 52);
-    status.adapter.name = "ArtTU CAN adapter";
-    status.target.name = "ArtTU flash target";
-    status.flash.name = "ArtTU flash over CAN";
+    status.adapter.name = "ART TU CAN adapter";
+    status.target.name = "ART TU flash target";
+    status.flash.name = "ART TU flash over CAN";
 
     const command = (id: string, fn: (...args: never[]) => unknown) =>
         context.subscriptions.push(vscode.commands.registerCommand(id, fn));
@@ -156,8 +157,66 @@ function requireFolder(): vscode.WorkspaceFolder | undefined {
     return folder;
 }
 
-async function requireAdapter(): Promise<AdapterConfig | undefined> {
-    return currentAdapter() ?? (await selectAdapter());
+/**
+ * The adapter to use: the saved one; else, if exactly one CANable is plugged in,
+ * that one without asking; else the picker.
+ */
+async function requireAdapter(tool: ToolLocation): Promise<AdapterConfig | undefined> {
+    const saved = currentAdapter();
+    if (saved) {
+        return saved;
+    }
+    const auto = await detectSingleCanable(tool);
+    if (auto) {
+        await saveAdapter(auto);
+        vscode.window.setStatusBarMessage(`$(plug) Using ${auto.label} (found automatically)`, 5000);
+        return auto;
+    }
+    return pickAdapter(tool);
+}
+
+/** Exactly one CANable plugged in → it, as channel "auto" (survives COM port changes). Instant. */
+async function detectSingleCanable(tool: ToolLocation): Promise<AdapterConfig | undefined> {
+    const found: AdapterEvent[] = [];
+    const res = await runTool(tool, ["adapters", "--quick"], "looking for a CANable",
+        (e) => { if (e.event === "adapter") { found.push(e); } });
+    if (!res?.ok || found.length !== 1) {
+        return undefined;
+    }
+    return { interface: "slcan", channel: "auto", label: found[0].label };
+}
+
+async function saveAdapter(adapter: AdapterConfig): Promise<void> {
+    await config().update("adapter", adapter, vscode.ConfigurationTarget.Global);
+    refreshStatus();
+}
+
+function busArgs(folder: vscode.WorkspaceFolder, adapter: AdapterConfig): string[] {
+    return adapterArgs(adapter, config(folder).get<number>("bitrate", 500000));
+}
+
+const ADAPTER_ERRORS = new Set(["ADAPTER", "NO_ADAPTER"]);
+
+/**
+ * Runs a command that opens the adapter. If the saved adapter cannot be opened
+ * (unplugged, other port) and exactly one CANable is plugged in, switches to it
+ * and runs once more, so a replugged adapter never needs the picker.
+ */
+async function runOnBus(
+    tool: ToolLocation, folder: vscode.WorkspaceFolder, adapter: AdapterConfig, command: string[], label: string,
+    onEvent?: Parameters<ToolRunner["run"]>[3],
+): Promise<RunResult | undefined> {
+    const res = await runTool(tool, [...busArgs(folder, adapter), ...command], label, onEvent);
+    if (res === undefined || res.ok || !res.error || !ADAPTER_ERRORS.has(res.error.code)) {
+        return res;
+    }
+    const alt = await detectSingleCanable(tool);
+    if (!alt || (alt.interface === adapter.interface && alt.channel === adapter.channel)) {
+        return res;
+    }
+    await saveAdapter(alt);
+    void vscode.window.showInformationMessage(`${adapterLabel(adapter)} is not available, switched to ${alt.label}.`);
+    return runTool(tool, [...busArgs(folder, alt), ...command], label, onEvent);
 }
 
 /** The repo's ota_flash.py, checked once to speak our JSON API. */
@@ -293,8 +352,8 @@ async function flashTarget(folder: vscode.WorkspaceFolder, target: FlashTarget, 
         void vscode.window.showWarningMessage(`Wait: already ${runner.busy}.`);
         return false;
     }
-    const adapter = await requireAdapter();
-    const tool = adapter ? await requireTool(folder) : undefined;
+    const tool = await requireTool(folder);
+    const adapter = tool ? await requireAdapter(tool) : undefined;
     if (!adapter || !tool || !(await confirmDebugSession(target.node))) {
         return false;
     }
@@ -333,7 +392,6 @@ async function flashTarget(folder: vscode.WorkspaceFolder, target: FlashTarget, 
     }
 
     const args = [
-        ...adapterArgs(adapter, config(folder).get<number>("bitrate", 500000)),
         "flash", "--node", target.node, "--bin", image.bin,
         ...(opts.catch ? ["--catch"] : []),
         ...(config(folder).get<boolean>("requireImageTag", false) ? ["--require-tag"] : []),
@@ -349,7 +407,7 @@ async function flashTarget(folder: vscode.WorkspaceFolder, target: FlashTarget, 
         async (progress, token) => {
             token.onCancellationRequested(() => runner.cancel());
             let reported = 0;
-            return runTool(tool, args, `flashing ${target.node}`, (e) => {
+            return runOnBus(tool, folder, adapter, args, `flashing ${target.node}`, (e) => {
                 switch (e.event) {
                     case "image":
                         imageEvent = e;
@@ -416,15 +474,15 @@ async function flashTarget(folder: vscode.WorkspaceFolder, target: FlashTarget, 
 
 async function scan(): Promise<void> {
     const folder = requireFolder();
-    const adapter = folder ? await requireAdapter() : undefined;
-    const tool = folder && adapter ? await requireTool(folder) : undefined;
+    const tool = folder ? await requireTool(folder) : undefined;
+    const adapter = tool ? await requireAdapter(tool) : undefined;
     if (!folder || !adapter || !tool) {
         return;
     }
     const found = new Map<string, NodeMode>();
     const result = await vscode.window.withProgress(
         { location: { viewId: "arttuCan.nodes" }, title: "Scanning" },
-        () => runTool(tool, [...adapterArgs(adapter, config(folder).get<number>("bitrate", 500000)), "scan"], "scanning the bus",
+        () => runOnBus(tool, folder, adapter, ["scan"], "scanning the bus",
             (e) => { if (e.event === "node") { found.set(e.node, e.mode); } }));
     if (result === undefined) {
         return;
@@ -452,8 +510,8 @@ async function pickNode(placeHolder: string): Promise<string | undefined> {
 async function nodeCommand(cmd: "info" | "enter" | "reset", item?: NodeArg): Promise<void> {
     const folder = requireFolder();
     const node = item?.node ?? (await pickNode(`Node to ${cmd === "info" ? "query" : cmd === "enter" ? "put in its bootloader" : "start"}`));
-    const adapter = folder && node ? await requireAdapter() : undefined;
-    const tool = folder && adapter ? await requireTool(folder) : undefined;
+    const tool = folder && node ? await requireTool(folder) : undefined;
+    const adapter = tool ? await requireAdapter(tool) : undefined;
     if (!folder || !node || !adapter || !tool) {
         return;
     }
@@ -469,7 +527,7 @@ async function nodeCommand(cmd: "info" | "enter" | "reset", item?: NodeArg): Pro
     let result: ResultEvent | undefined;
     const res = await vscode.window.withProgress(
         { location: { viewId: "arttuCan.nodes" } },
-        () => runTool(tool, [...adapterArgs(adapter, config(folder).get<number>("bitrate", 500000)), cmd, "--node", node],
+        () => runOnBus(tool, folder, adapter, [cmd, "--node", node],
             `${cmd} ${node}`, (e) => {
                 if (e.event === "info") { info = e; }
                 if (e.event === "result") { result = e; }
@@ -499,59 +557,100 @@ async function nodeCommand(cmd: "info" | "enter" | "reset", item?: NodeArg): Pro
 
 type AdapterPick = vscode.QuickPickItem & { adapter?: AdapterConfig; missing?: AdapterMissingEvent; manual?: boolean };
 
+/** Command: always opens the picker, even with an adapter saved. */
 async function selectAdapter(): Promise<AdapterConfig | undefined> {
     const folder = requireFolder();
     const tool = folder ? await requireTool(folder) : undefined;
-    if (!tool) {
-        return undefined;
-    }
-    const found: AdapterEvent[] = [];
-    const missing: AdapterMissingEvent[] = [];
-    const result = await vscode.window.withProgress(
-        { location: vscode.ProgressLocation.Notification, title: "Looking for CAN adapters" },
-        () => runTool(tool, ["adapters"], "looking for adapters", (e) => {
-            if (e.event === "adapter") { found.push(e); }
-            if (e.event === "adapter_missing") { missing.push(e); }
-        }));
-    if (result === undefined) {
-        return undefined;
-    }
-    if (!result.ok) {
-        await reportFailure(result.error, "Adapter search");
-        return undefined;
-    }
+    return tool ? pickAdapter(tool) : undefined;
+}
 
+const SEARCH_LABEL = "looking for adapters";
+
+/**
+ * Adapter picker that opens at once and fills in while the search runs:
+ * CANables appear immediately, vendor drivers (PCAN, Kvaser, ...) within ~2 s.
+ * Picking before the search ends stops it. The refresh button searches again
+ * (after plugging something in).
+ */
+async function pickAdapter(tool: ToolLocation): Promise<AdapterConfig | undefined> {
+    const qp = vscode.window.createQuickPick<AdapterPick>();
+    const refresh: vscode.QuickInputButton = { iconPath: new vscode.ThemeIcon("refresh"), tooltip: "Search again" };
+    qp.matchOnDetail = true;
+    qp.buttons = [refresh];
+    qp.ignoreFocusOut = true;
     const current = currentAdapter();
-    const items: AdapterPick[] = [
-        ...found.map((a) => ({
-            label: `$(plug) ${a.label}`,
-            description: a.channel,
-            detail: a.interface + (current && current.interface === a.interface && current.channel === a.channel ? " · current" : ""),
-            adapter: { interface: a.interface, channel: a.channel, args: a.args, label: a.label },
-        })),
-        ...(missing.length > 0 ? [{ label: "Not found", kind: vscode.QuickPickItemKind.Separator }] : []),
-        ...missing.map((m) => ({ label: `$(warning) ${m.interface}`, description: "not found", detail: m.hint, missing: m })),
-        { label: "", kind: vscode.QuickPickItemKind.Separator },
-        { label: "$(edit) Enter adapter manually...", manual: true },
-    ];
-    const pick = await vscode.window.showQuickPick(items, {
-        placeHolder: found.length > 0 ? "Select the CAN adapter plugged into this computer" : "No adapter found. Plug one in, or enter it manually.",
-        matchOnDetail: true,
+    let found: AdapterEvent[] = [];
+    let missing: AdapterMissingEvent[] = [];
+    let search: Promise<RunResult | undefined> = Promise.resolve(undefined);
+
+    const render = () => {
+        const isCurrent = (a: AdapterEvent) =>
+            current !== undefined && current.interface === a.interface
+            && (current.channel === a.channel || (a.interface === "slcan" && current.channel === "auto"));
+        qp.items = [
+            ...found.map((a) => ({
+                label: `$(plug) ${a.label}`,
+                description: a.channel + (isCurrent(a) ? " · current" : ""),
+                detail: a.interface,
+                adapter: { interface: a.interface, channel: a.channel, args: a.args, label: a.label },
+            })),
+            ...(missing.length > 0 ? [{ label: "Not found", kind: vscode.QuickPickItemKind.Separator }] : []),
+            ...missing.map((m) => ({ label: `$(warning) ${m.interface}`, description: "not available", detail: m.hint, missing: m })),
+            { label: "", kind: vscode.QuickPickItemKind.Separator },
+            { label: "$(edit) Enter adapter manually...", manual: true },
+        ];
+        qp.placeholder = qp.busy ? "Looking for CAN adapters..."
+            : found.length > 0 ? "Select the CAN adapter plugged into this computer"
+                : "No adapter found. Plug one in and press refresh, or enter it manually.";
+    };
+    const startSearch = () => {
+        if (runner.busy) {
+            return;
+        }
+        found = [];
+        missing = [];
+        qp.busy = true;
+        render();
+        search = runTool(tool, ["adapters"], SEARCH_LABEL, (e) => {
+            if (e.event === "adapter") { found.push(e); render(); }
+            if (e.event === "adapter_missing") { missing.push(e); render(); }
+        });
+        void search.then((res) => {
+            qp.busy = false;
+            render();
+            if (res && !res.ok && res.error?.code !== "CANCELLED") {
+                qp.hide();
+                void reportFailure(res.error, "Adapter search");
+            }
+        });
+    };
+
+    qp.onDidTriggerButton((b) => { if (b === refresh) { startSearch(); } });
+    startSearch();
+    qp.show();
+    const pick = await new Promise<AdapterPick | undefined>((resolve) => {
+        qp.onDidAccept(() => resolve(qp.selectedItems[0]));
+        qp.onDidHide(() => resolve(undefined));
     });
+    qp.dispose();
+    if (runner.busy === SEARCH_LABEL) {
+        runner.cancel();
+    }
+    await search;
+
     if (!pick) {
         return undefined;
     }
-    let adapter = pick.adapter;
     if (pick.missing) {
         void vscode.window.showInformationMessage(pick.missing.hint);
         return undefined;
     }
-    if (pick.manual) {
-        adapter = await enterAdapterManually();
+    let adapter = pick.manual ? await enterAdapterManually() : pick.adapter;
+    if (adapter?.interface === "slcan" && found.filter((a) => a.interface === "slcan").length === 1) {
+        adapter = { ...adapter, channel: "auto" }; // the only CANable: follow it if its port changes
     }
     if (adapter) {
-        await config().update("adapter", adapter, vscode.ConfigurationTarget.Global);
-        refreshStatus();
+        await saveAdapter(adapter);
     }
     return adapter;
 }
@@ -613,9 +712,30 @@ async function selectTarget(): Promise<void> {
 
 // ── setup ─────────────────────────────────────────────────────────────────────
 
+/**
+ * Managed Python (default): delete the extension's venv and build it again.
+ * Own Python (arttuCan.pythonPath): pip install the requirements into it, in a terminal.
+ */
 async function installDependencies(): Promise<void> {
     const folder = requireFolder();
     if (!folder) {
+        return;
+    }
+    if (runner.busy) {
+        void vscode.window.showWarningMessage(`Wait: already ${runner.busy}.`);
+        return;
+    }
+    if (!usesOwnPython(folder)) {
+        resetManagedPython();
+        try {
+            await locateTool(folder); // rebuilds the venv, with its own progress notification
+            void vscode.window.showInformationMessage("ART TU: Python environment for CAN flashing is ready.");
+        } catch (err) {
+            const pick = await vscode.window.showErrorMessage(err instanceof Error ? err.message : String(err), "Show log");
+            if (pick === "Show log") {
+                output.show(true);
+            }
+        }
         return;
     }
     let tool: ToolLocation;
@@ -627,7 +747,7 @@ async function installDependencies(): Promise<void> {
     }
     const requirements = path.join(path.dirname(tool.script), "requirements.txt");
     const task = new vscode.Task(
-        { type: "arttuCan", task: "pip install" }, folder, "Install CAN flash packages", "ArtTU CAN",
+        { type: "arttuCan", task: "pip install" }, folder, "Install CAN flash packages", "ART TU CAN",
         new vscode.ProcessExecution(tool.python, [...(tool.pythonArgs ?? []), "-m", "pip", "install", "-r", requirements]), []);
     task.presentationOptions = { reveal: vscode.TaskRevealKind.Always };
     await vscode.tasks.executeTask(task);

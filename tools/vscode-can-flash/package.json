@@ -1,8 +1,8 @@
 {
   "name": "arttu-can-flash",
-  "displayName": "ArtTU CAN Flash",
-  "description": "Build and flash ArtTU STM32 boards over the car's CAN bus (OTA bootloader) with the CAN adapter of your choice.",
-  "version": "0.1.0",
+  "displayName": "ART TU CAN Flash",
+  "description": "Build and flash ART TU STM32 boards over the car's CAN bus (OTA bootloader) with the CAN adapter of your choice.",
+  "version": "0.2.0",
   "publisher": "arttu-software",
   "license": "UNLICENSED",
   "private": true,
@@ -22,20 +22,20 @@
   ],
   "contributes": {
     "commands": [
-      { "command": "arttuCan.buildAndFlash", "title": "Build and flash over CAN", "category": "ArtTU", "icon": "$(zap)" },
-      { "command": "arttuCan.flash", "title": "Flash over CAN without building", "category": "ArtTU" },
-      { "command": "arttuCan.flashCatch", "title": "Flash over CAN, catching the bootloader at power-up", "category": "ArtTU" },
-      { "command": "arttuCan.flashAll", "title": "Build and flash every target of this repo", "category": "ArtTU" },
-      { "command": "arttuCan.selectAdapter", "title": "Select CAN adapter", "category": "ArtTU", "icon": "$(plug)" },
-      { "command": "arttuCan.selectTarget", "title": "Select flash target", "category": "ArtTU" },
-      { "command": "arttuCan.scan", "title": "Scan CAN bus for nodes", "category": "ArtTU", "icon": "$(refresh)" },
-      { "command": "arttuCan.info", "title": "Show bootloader info", "category": "ArtTU" },
-      { "command": "arttuCan.enterBootloader", "title": "Enter bootloader", "category": "ArtTU" },
-      { "command": "arttuCan.reset", "title": "Start application", "category": "ArtTU" },
-      { "command": "arttuCan.flashNode", "title": "Build and flash this node", "category": "ArtTU" },
-      { "command": "arttuCan.cancel", "title": "Cancel CAN operation", "category": "ArtTU" },
-      { "command": "arttuCan.showLog", "title": "Show CAN flash log", "category": "ArtTU" },
-      { "command": "arttuCan.installDependencies", "title": "Install Python packages for CAN flashing", "category": "ArtTU" }
+      { "command": "arttuCan.buildAndFlash", "title": "Build and flash over CAN", "category": "ART TU", "icon": "$(zap)" },
+      { "command": "arttuCan.flash", "title": "Flash over CAN without building", "category": "ART TU" },
+      { "command": "arttuCan.flashCatch", "title": "Flash over CAN, catching the bootloader at power-up", "category": "ART TU" },
+      { "command": "arttuCan.flashAll", "title": "Build and flash every target of this repo", "category": "ART TU" },
+      { "command": "arttuCan.selectAdapter", "title": "Select CAN adapter", "category": "ART TU", "icon": "$(plug)" },
+      { "command": "arttuCan.selectTarget", "title": "Select flash target", "category": "ART TU" },
+      { "command": "arttuCan.scan", "title": "Scan CAN bus for nodes", "category": "ART TU", "icon": "$(refresh)" },
+      { "command": "arttuCan.info", "title": "Show bootloader info", "category": "ART TU" },
+      { "command": "arttuCan.enterBootloader", "title": "Enter bootloader", "category": "ART TU" },
+      { "command": "arttuCan.reset", "title": "Start application", "category": "ART TU" },
+      { "command": "arttuCan.flashNode", "title": "Build and flash this node", "category": "ART TU" },
+      { "command": "arttuCan.cancel", "title": "Cancel CAN operation", "category": "ART TU" },
+      { "command": "arttuCan.showLog", "title": "Show CAN flash log", "category": "ART TU" },
+      { "command": "arttuCan.installDependencies", "title": "Reinstall Python environment for CAN flashing", "category": "ART TU" }
     ],
     "keybindings": [
       { "command": "arttuCan.buildAndFlash", "key": "ctrl+alt+u", "mac": "cmd+alt+u", "when": "arttuCan.active" }
@@ -49,7 +49,7 @@
     ],
     "viewsContainers": {
       "activitybar": [
-        { "id": "arttuCan", "title": "ArtTU CAN", "icon": "media/can.svg" }
+        { "id": "arttuCan", "title": "ART TU CAN", "icon": "media/can.svg" }
       ]
     },
     "views": {
@@ -80,7 +80,7 @@
       ]
     },
     "configuration": {
-      "title": "ArtTU CAN Flash",
+      "title": "ART TU CAN Flash",
       "properties": {
         "arttuCan.targets": {
           "type": "array",
@@ -105,7 +105,7 @@
           "type": ["object", "null"],
           "scope": "machine",
           "default": null,
-          "markdownDescription": "CAN adapter on this computer (set with **ArtTU: Select CAN adapter**). Machine setting: never committed with the repo.",
+          "markdownDescription": "CAN adapter on this computer. Empty: picked automatically when exactly one CANable is plugged in, else asked (**ART TU: Select CAN adapter**). Machine setting: never committed with the repo.",
           "properties": {
             "interface": { "type": "string", "description": "python-can interface: slcan, pcan, gs_usb, kvaser, socketcan, ..." },
             "channel": { "type": "string", "description": "python-can channel: COM6, /dev/tty.usbmodem1, PCAN_USBBUS1, can0, ... or 'auto' for a CANable" },
@@ -133,7 +133,7 @@
           "type": "string",
           "default": "",
           "scope": "machine-overridable",
-          "description": "Python interpreter with python-can. Empty: the Python extension's selected interpreter, else python3/python on PATH."
+          "markdownDescription": "Leave empty: the extension keeps its own Python environment with python-can and friends, created on first use. Set only to use your own interpreter (it must have `ota/tools/requirements.txt` installed)."
         },
         "arttuCan.toolPath": {
           "type": "string",

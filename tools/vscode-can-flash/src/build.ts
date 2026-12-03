@@ -50,7 +50,7 @@ function cmakeExecutable(folder: vscode.WorkspaceFolder): string {
 
 function runTask(folder: vscode.WorkspaceFolder, name: string, command: string, args: string[]): Promise<number | undefined> {
     const task = new vscode.Task(
-        { type: "arttuCan", task: name }, folder, name, "ArtTU CAN",
+        { type: "arttuCan", task: name }, folder, name, "ART TU CAN",
         new vscode.ShellExecution(command, args, { cwd: folder.uri.fsPath }), []);
     task.presentationOptions = { reveal: vscode.TaskRevealKind.Silent, clear: true, showReuseMessage: false };
     return new Promise((resolve, reject) => {
