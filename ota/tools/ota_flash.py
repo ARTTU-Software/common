@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 import signal
 import struct
@@ -184,9 +185,9 @@ def _adapter_hint(interface: str) -> Optional[str]:
         return "CANable (slcan firmware) appears as a serial port; plug it in. Needs pyserial."
     if interface == "gs_usb":
         if win:
-            return "candleLight (gs_usb) needs the WinUSB driver: install it for the device with Zadig. Needs pyusb."
+            return "candleLight (gs_usb) needs the WinUSB driver: install it for the device with Zadig. Needs gs_usb and pyusb."
         if mac:
-            return "candleLight (gs_usb) needs pyusb and libusb (brew install libusb)."
+            return "candleLight (gs_usb) needs the gs_usb and pyusb packages and libusb (brew install libusb)."
         return "candleLight (gs_usb) needs pyusb and libusb; on Linux prefer -i socketcan (gs_usb kernel driver)."
     if interface == "pcan":
         if win:
@@ -201,41 +202,168 @@ def _json_safe(value):
     return value if isinstance(value, (str, int, float, bool)) or value is None else str(value)
 
 
-def list_adapters() -> tuple[list[dict], list[dict]]:
-    """(found, missing). found: {interface, channel, label, args}; missing: {interface, hint}."""
-    found: list[dict] = []
-    missing: list[dict] = []
+DRIVER_DETECT_TIMEOUT_S = 2.0
 
+# Vendor libraries python-can loads per interface and OS. An interface whose
+# library is not installed is not probed: some (PCAN on macOS) block until
+# python-can's detection timeout instead of failing fast.
+_DRIVER_LIBS = {
+    "pcan": {"win32": "PCANBasic", "darwin": "PCBUSB", "linux": "pcanbasic"},
+    "kvaser": {"win32": "canlib32", "linux": "canlib"},
+    "vector": {"win32": "vxlapi64"},
+    "ixxat": {"win32": "vcinpl2"},
+}
+
+
+_ADAPTER_NAMES = {"pcan": "PCAN-USB", "kvaser": "Kvaser", "vector": "Vector", "ixxat": "IXXAT"}
+
+
+def _platform_key() -> str:
+    return "win32" if sys.platform.startswith("win") else "darwin" if sys.platform == "darwin" else "linux"
+
+
+def _driver_present(interface: str) -> bool:
+    libs = _DRIVER_LIBS.get(interface)
+    if libs is None:
+        return True  # gs_usb (pyusb), socketcan: let python-can decide
+    lib = libs.get(_platform_key())
+    if lib is None:
+        return False  # no driver for this OS at all
+    from ctypes.util import find_library
+    return find_library(lib) is not None
+
+
+def _gs_usb_ready() -> bool:
+    """gs_usb + pyusb importable and a libusb backend loadable (then 'not found' means no device)."""
+    try:
+        import gs_usb  # type: ignore  # noqa: F401
+        import usb.backend.libusb1  # type: ignore
+        return usb.backend.libusb1.get_backend() is not None
+    except Exception:
+        return False
+
+
+def _mac_quarantined(path: str) -> Optional[str]:
+    """The real file behind path if macOS still has it quarantined (downloaded, never approved)."""
+    if sys.platform != "darwin":
+        return None
+    real = os.path.realpath(path)
+    try:
+        import subprocess
+        result = subprocess.run(["xattr", "-p", "com.apple.quarantine", real],
+                                capture_output=True, timeout=2.0, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return real if result.returncode == 0 else None
+
+
+def _driver_load_error(interface: str) -> Optional[str]:
+    """
+    Why an installed vendor library cannot be loaded, or None if it loads (or has none).
+    python-can swallows this and just finds no device, which reads as "not plugged in".
+    """
+    libs = _DRIVER_LIBS.get(interface)
+    lib = libs.get(_platform_key()) if libs else None
+    if lib is None:
+        return None
+    import ctypes
+    from ctypes.util import find_library
+    path = find_library(lib)
+    if path is None:
+        return None
+    name = _ADAPTER_NAMES.get(interface, interface)
+    quarantined = _mac_quarantined(path)
+    if quarantined is not None:
+        # Loading it would only make macOS check it for seconds, warn, and refuse.
+        return (f"{name} driver is installed, but macOS blocks it because it is still marked as downloaded "
+                f"(quarantine). Fix once in Terminal: sudo xattr -d com.apple.quarantine {quarantined}")
+    try:
+        (ctypes.WinDLL if sys.platform.startswith("win") else ctypes.CDLL)(path)  # type: ignore[attr-defined]
+        return None
+    except OSError as exc:
+        if "not valid for use in process" in str(exc) or "system policy" in str(exc):
+            return (f"{name} driver ({os.path.basename(path)}) is installed, but macOS blocks it (code signature). "
+                    "Install the current version from mac-can.com, or allow it in System Settings > Privacy & Security.")
+        if "incompatible architecture" in str(exc) or "wrong architecture" in str(exc):
+            return f"{name} driver ({os.path.basename(path)}) is built for another CPU architecture: install the current version."
+        return f"{name} driver ({os.path.basename(path)}) is installed but cannot be loaded: {str(exc).splitlines()[0][:160]}"
+
+
+def _driver_interfaces() -> list[str]:
+    plat = _platform_key()
+    names = ["socketcan"] if plat == "linux" else []
+    names += ["pcan", "gs_usb", "kvaser", "vector", "ixxat"]
+    return [n for n in names if n == "gs_usb" or n == "socketcan" or plat in _DRIVER_LIBS[n]]
+
+
+def iter_adapters(quick: bool = False):
+    """
+    Yields ("adapter", {interface, channel, label, args}) and ("missing", {interface, hint})
+    as they are found: serial (CANable) adapters first, which is instant; then, unless quick,
+    the vendor drivers in parallel, capped at DRIVER_DETECT_TIMEOUT_S.
+    """
     try:
         ports = _import_serial_list_ports().comports()
     except OtaError:
         ports = []
+    serial_found = False
     for port in ports:
         name = SLCAN_USB_IDS.get((port.vid, port.pid))
         if name:
-            found.append({"interface": "slcan", "channel": port.device, "label": name, "args": {}})
-    if not any(a["interface"] == "slcan" for a in found):
-        missing.append({"interface": "slcan", "hint": _adapter_hint("slcan")})
+            serial_found = True
+            yield "adapter", {"interface": "slcan", "channel": port.device, "label": name, "args": {}}
+    if quick:
+        return
+    if not serial_found:
+        yield "missing", {"interface": "slcan", "hint": _adapter_hint("slcan")}
 
     can = _import_can()
-    interfaces = ["pcan", "gs_usb", "kvaser", "vector", "ixxat"]
-    if sys.platform.startswith("linux"):
-        interfaces.insert(0, "socketcan")
-    for iface in interfaces:
-        try:
-            configs = can.detect_available_configs(interfaces=[iface])
-        except Exception:  # broken/missing vendor driver: treat as "none found"
-            configs = []
-        for cfg in configs:
-            cfg = dict(cfg)
-            cfg.pop("interface", None)
-            channel = str(cfg.pop("channel", ""))
-            args = {k: _json_safe(v) for k, v in cfg.items()}
-            found.append({"interface": iface, "channel": channel, "label": f"{iface} {channel}".strip(), "args": args})
-        if not configs:
-            hint = _adapter_hint(iface)
-            if hint:
-                missing.append({"interface": iface, "hint": hint})
+    probe = []
+    for iface in _driver_interfaces():
+        if not _driver_present(iface):
+            if _adapter_hint(iface):
+                yield "missing", {"interface": iface, "hint": _adapter_hint(iface)}
+            continue
+        load_error = _driver_load_error(iface)
+        if load_error is not None:
+            yield "missing", {"interface": iface, "hint": load_error}
+            continue
+        probe.append(iface)
+    if not probe:
+        return
+    try:
+        configs = can.detect_available_configs(interfaces=probe, timeout=DRIVER_DETECT_TIMEOUT_S)
+    except TypeError:  # python-can < 4.5: no timeout argument
+        configs = can.detect_available_configs(interfaces=probe)
+    except Exception:  # broken vendor driver: treat as "none found"
+        configs = []
+    seen = set()
+    for cfg in configs:
+        cfg = dict(cfg)
+        iface = str(cfg.pop("interface", ""))
+        channel = str(cfg.pop("channel", ""))
+        seen.add(iface)
+        args = {k: _json_safe(v) for k, v in cfg.items()}
+        yield "adapter", {"interface": iface, "channel": channel, "label": f"{iface} {channel}".strip(), "args": args}
+    for iface in probe:
+        if iface in seen:
+            continue
+        if iface == "gs_usb" and _gs_usb_ready():
+            yield "missing", {"interface": iface, "hint": "candleLight (gs_usb) support is installed, "
+                                                          "but no device is plugged in."}
+        elif iface in _DRIVER_LIBS:  # its driver is installed, so the device itself is missing
+            yield "missing", {"interface": iface, "hint": f"{_ADAPTER_NAMES.get(iface, iface)} driver is installed, "
+                                                          "but no device is plugged in."}
+        elif _adapter_hint(iface):
+            yield "missing", {"interface": iface, "hint": _adapter_hint(iface)}
+
+
+def list_adapters(quick: bool = False) -> tuple[list[dict], list[dict]]:
+    """(found, missing). found: {interface, channel, label, args}; missing: {interface, hint}."""
+    found: list[dict] = []
+    missing: list[dict] = []
+    for kind, item in iter_adapters(quick):
+        (found if kind == "adapter" else missing).append(item)
     return found, missing
 
 
@@ -692,14 +820,20 @@ def cmd_reset(transport: Transport, args, out: Output, cancel: threading.Event) 
     return 0
 
 
-def cmd_adapters(out: Output) -> int:
-    found, missing = list_adapters()
-    for a in found:
-        out.event("adapter", f"  {a['interface']:8s} {a['channel']:16s} {a['label']}", **a)
-    if not found:
-        out.event("log", "No CAN adapters found.", message="No CAN adapters found.")
-    for m in missing:
-        out.event("adapter_missing", f"  {m['interface']:8s} not found: {m['hint']}", **m)
+def cmd_adapters(out: Output, quick: bool = False, cancel: Optional[threading.Event] = None) -> int:
+    """Streams each adapter as soon as it is found (CANables first, drivers after)."""
+    found = 0
+    for kind, item in iter_adapters(quick):
+        if cancel is not None and cancel.is_set():
+            raise OtaCancelled("adapter search stopped")
+        if kind == "adapter":
+            found += 1
+            out.event("adapter", f"  {item['interface']:8s} {item['channel']:16s} {item['label']}", **item)
+        else:
+            out.event("adapter_missing", f"  {item['interface']:8s} not found: {item['hint']}", **item)
+    if found == 0:
+        text = "No CANable found." if quick else "No CAN adapters found."
+        out.event("log", text, message=text)
     return 0
 
 
@@ -712,10 +846,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-a", "--adapter-arg", type=parse_adapter_arg, action="append", default=[], metavar="KEY=VALUE",
                    help="extra python-can Bus argument, repeatable (e.g. gs_usb: -a index=0)")
     p.add_argument("--json", action="store_true", help="machine-readable output, one JSON event per line")
+    p.add_argument("-v", "--verbose", action="store_true", help="show python-can's own driver messages")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("version", help="tool, protocol and JSON API version")
-    sub.add_parser("adapters", help="list connected CAN adapters")
+    sp = sub.add_parser("adapters", help="list connected CAN adapters")
+    sp.add_argument("--quick", action="store_true", help="serial (CANable) adapters only: instant, no vendor drivers")
     sub.add_parser("scan", help="list nodes answering OTA PING")
     for name in ("info", "enter", "reset"):
         sp = sub.add_parser(name)
@@ -743,7 +879,7 @@ def run(args, out: Output, cancel: threading.Event, transport: Optional[Transpor
         return 0
     try:
         if args.cmd == "adapters":
-            return cmd_adapters(out)
+            return cmd_adapters(out, quick=getattr(args, "quick", False), cancel=cancel)
         if transport is None:
             if args.channel.lower() == "auto":
                 if args.interface != "slcan":
@@ -774,11 +910,21 @@ def run(args, out: Output, cancel: threading.Event, transport: Optional[Transpor
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
+    if not args.verbose:
+        # python-can logs every vendor library it cannot load ("Kvaser canlib is unavailable",
+        # "uptime library not available", ...): noise unless you are debugging a driver.
+        logging.getLogger("can").setLevel(logging.ERROR)
     out = Output(args.json)
     cancel = threading.Event()
     install_cancel(cancel, watch_stdin=args.json)
     rc = run(args, out, cancel)
     out.event("done", None, ok=rc == 0, exit_code=rc)
+    if args.cmd == "adapters":
+        # A vendor driver probe that hit python-can's timeout keeps a worker thread alive,
+        # and the interpreter would wait for it at exit. Nothing is open at this point.
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(rc)
     return rc
 
 

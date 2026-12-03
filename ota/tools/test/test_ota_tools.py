@@ -260,5 +260,83 @@ class CliTest(unittest.TestCase):
         self.assertEqual(dict(args.adapter_arg), {"index": 0, "serial": "ABC"})
 
 
+class FakePort:
+    def __init__(self, device, vid, pid):
+        self.device, self.vid, self.pid = device, vid, pid
+
+
+class FakeCan:
+    """Stands in for the python-can module in adapter discovery."""
+
+    def __init__(self, configs=(), old_api=False):
+        self.configs = list(configs)
+        self.old_api = old_api
+        self.calls = []
+
+    def detect_available_configs(self, interfaces=None, timeout=None):
+        if self.old_api and timeout is not None:
+            raise TypeError("unexpected keyword argument 'timeout'")
+        self.calls.append((list(interfaces), timeout))
+        return [dict(c) for c in self.configs]
+
+
+class AdapterSearchTest(unittest.TestCase):
+    def ports(self, *ports):
+        lp = mock.Mock()
+        lp.comports.return_value = list(ports)
+        return mock.patch.object(of, "_import_serial_list_ports", return_value=lp)
+
+    def test_quick_finds_canable_without_python_can(self):
+        boom = mock.Mock(side_effect=AssertionError("quick search must not load vendor drivers"))
+        with self.ports(FakePort("COM7", 0x16D0, 0x117E), FakePort("COM1", 0x1234, 0x5678)), \
+                mock.patch.object(of, "_import_can", boom):
+            items = list(of.iter_adapters(quick=True))
+        self.assertEqual(items, [("adapter", {"interface": "slcan", "channel": "COM7",
+                                              "label": "CANable 2.0 (slcan firmware)", "args": {}})])
+
+    def test_quarantined_driver_is_not_loaded(self):
+        fake = FakeCan()
+        with self.ports(), mock.patch.object(of, "_import_can", return_value=fake), \
+                mock.patch.object(of, "_driver_interfaces", return_value=["pcan"]), \
+                mock.patch.object(of, "_driver_present", return_value=True), \
+                mock.patch.object(of, "_mac_quarantined", return_value="/usr/local/lib/libPCBUSB.0.13.dylib"), \
+                mock.patch.object(of, "_platform_key", return_value="darwin"), \
+                mock.patch("ctypes.util.find_library", return_value="/usr/local/lib/libPCBUSB.dylib"):
+            missing = dict((i["interface"], i["hint"]) for k, i in of.iter_adapters() if k == "missing")
+        self.assertIn("xattr -d com.apple.quarantine /usr/local/lib/libPCBUSB.0.13.dylib", missing["pcan"])
+        self.assertEqual(fake.calls, [])  # never probed: no macOS check, no delay
+
+    def test_drivers_probed_together_with_timeout(self):
+        fake = FakeCan([{"interface": "pcan", "channel": "PCAN_USBBUS1"}])
+        with self.ports(), mock.patch.object(of, "_import_can", return_value=fake), \
+                mock.patch.object(of, "_driver_interfaces", return_value=["pcan", "gs_usb"]), \
+                mock.patch.object(of, "_driver_present", return_value=True), \
+                mock.patch.object(of, "_driver_load_error", return_value=None), \
+                mock.patch.object(of, "_gs_usb_ready", return_value=True):
+            items = list(of.iter_adapters())
+        self.assertEqual(fake.calls, [(["pcan", "gs_usb"], of.DRIVER_DETECT_TIMEOUT_S)])
+        found = [i for k, i in items if k == "adapter"]
+        self.assertEqual([(a["interface"], a["channel"]) for a in found], [("pcan", "PCAN_USBBUS1")])
+        missing = dict((i["interface"], i["hint"]) for k, i in items if k == "missing")
+        self.assertIn("no device is plugged in", missing["gs_usb"])
+        self.assertIn("CANable", missing["slcan"])
+
+    def test_old_python_can_without_timeout(self):
+        fake = FakeCan([{"interface": "gs_usb", "channel": "0", "index": 0}], old_api=True)
+        with self.ports(), mock.patch.object(of, "_import_can", return_value=fake), \
+                mock.patch.object(of, "_driver_interfaces", return_value=["gs_usb"]):
+            found = [i for k, i in of.iter_adapters() if k == "adapter"]
+        self.assertEqual(found[0]["args"], {"index": 0})
+
+    def test_json_adapters_quick(self):
+        stream = io.StringIO()
+        with self.ports(FakePort("/dev/tty.usbmodem1", 0x16D0, 0x117E)):
+            rc = of.run(of.build_parser().parse_args(["--json", "adapters", "--quick"]),
+                        of.Output(True, stream=stream), threading.Event())
+        events = [json.loads(line) for line in stream.getvalue().splitlines()]
+        self.assertEqual(rc, 0)
+        self.assertEqual([(e["event"], e.get("channel")) for e in events], [("adapter", "/dev/tty.usbmodem1")])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

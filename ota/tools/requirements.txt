@@ -1,4 +1,5 @@
-# Host packages for ota_flash.py (and the ArtTU CAN VS Code extension, which runs it).
+# Host packages for ota_flash.py (and the ART TU CAN VS Code extension, which runs it).
 python-can>=4.3     # all adapters: pcan, slcan, gs_usb, kvaser, socketcan, vector, ...
 pyserial>=3.5       # slcan adapters (CANable) and their auto-detection
 pyusb>=1.2          # gs_usb (candleLight); also needs libusb / the WinUSB driver
+gs_usb>=0.3         # python-can's gs_usb backend imports it

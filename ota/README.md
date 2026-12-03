@@ -160,7 +160,7 @@ From VS Code: the [ArtTU CAN Flash extension](../tools/vscode-can-flash/README.m
 
 ```
 pip install -r ota/tools/requirements.txt
-python ota/tools/ota_flash.py adapters                               # what is plugged in, and what is missing
+python ota/tools/ota_flash.py adapters                               # what is plugged in, and why others are not usable
 python ota/tools/ota_flash.py -i slcan -c COM6 scan
 python ota/tools/ota_flash.py -i slcan -c COM6 flash --node ECU --bin build/Debug/ART_26_ECU_V2.bin
 python ota/tools/ota_flash.py -i slcan -c COM6 enter --node GF      # then info / reset
@@ -187,7 +187,7 @@ incompatible changes.
 | `event` | Fields | When |
 |---|---|---|
 | `version` | `protocol`, `json_api`, `nodes` | `version` |
-| `adapter` / `adapter_missing` | `interface`, `channel`, `label`, `args` / `interface`, `hint` | `adapters` |
+| `adapter` / `adapter_missing` | `interface`, `channel`, `label`, `args` / `interface`, `hint` | `adapters`, streamed as found (CANables first; `--quick`: CANables only, instant) |
 | `node` | `node`, `id`, `mode` (`app` / `bootloader`) | `scan`, `enter` |
 | `info` | `node`, `mode`, bootloader details when in the bootloader | `info` |
 | `image` | `path`, `size`, `crc`, `tagged`, `board`, `image_node` | `flash`, before touching the bus |
@@ -218,7 +218,7 @@ without a COMMIT (an interrupted update). A valid app also starts after 30 s wit
 ## Tests
 
 ```
-python -m unittest discover -s ota/tools/test -v     # 34 tests: simulator end-to-end, --json, cancel, board tag
+python -m unittest discover -s ota/tools/test -v     # 39 tests: simulator end-to-end, --json, cancel, board tag, adapter search
 ```
 
 ## Debugging notes
