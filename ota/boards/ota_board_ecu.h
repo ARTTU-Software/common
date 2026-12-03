@@ -14,6 +14,7 @@
 #include "ota_protocol.h"
 
 #define OTA_BOARD_NODE_ID        OTA_NODE_ECU
+#define OTA_BOARD_NAME           "ECU"         /* ota_image_tag.h, max 15 chars */
 
 #define OTA_BOARD_META_ADDR      0x08006000U   /* START marker + COMMIT record, own erase unit */
 #define OTA_BOARD_APP_START      0x08008000U
