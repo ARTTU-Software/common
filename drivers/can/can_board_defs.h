@@ -13,13 +13,6 @@ typedef struct {
 } can_board_Gateway_Front_t;
 
 typedef struct {
-    can_msg_GR_Wheel_Sensors_t GR_Wheel_Sensors;
-    can_msg_GR_Misc_Sensors_t GR_Misc_Sensors;
-    can_msg_GR_Liquid_Sensors_t GR_Liquid_Sensors;
-    can_msg_GR_Software_Status_t GR_Software_Status;
-} can_board_Gateway_Rear_t;
-
-typedef struct {
     can_msg_BM_Battery_Status_t BM_Battery_Status;
     can_msg_BM_Charger_Status_t BM_Charger_Status;
     can_msg_BM_Vehicle_Status_t BM_Vehicle_Status;
@@ -28,6 +21,13 @@ typedef struct {
     can_msg_BM_TC_Command_t BM_TC_Command;
     can_msg_BM_Settings_Reply_t BM_Settings_Reply;
 } can_board_BMS_Master_t;
+
+typedef struct {
+    can_msg_GR_Wheel_Sensors_t GR_Wheel_Sensors;
+    can_msg_GR_Misc_Sensors_t GR_Misc_Sensors;
+    can_msg_GR_Liquid_Sensors_t GR_Liquid_Sensors;
+    can_msg_GR_Software_Status_t GR_Software_Status;
+} can_board_Gateway_Rear_t;
 
 typedef struct {
     can_msg_GIL_Inv_Data_1_t GIL_Inv_Data_1;
@@ -81,9 +81,7 @@ typedef struct {
     can_msg_TTRL_Temperature_t TTRL_Temperature;
     can_msg_TTRR_Temperature_t TTRR_Temperature;
     can_msg_TTFL_Temperature_t TTFL_Temperature;
-    can_msg_TTFL_Software_Status_t TTFL_Software_Status;
     can_msg_TTFR_Temperature_t TTFR_Temperature;
-    can_msg_TTFR_Software_Status_t TTFR_Software_Status;
 } can_board_Tyre_Temp_t;
 
 #endif /* INC_CAN_BOARD_DEFS_H */

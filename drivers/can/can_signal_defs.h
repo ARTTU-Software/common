@@ -90,85 +90,6 @@ typedef struct {
     uint16_t GF_Steer_Max; /* start_bit=55; length=16; factor=1.0; offset=0.0; unit="dec" */
 } can_msg_GF_Calibration_Values_t;
 
-#define CAN_MSG_GR_WHEEL_SENSORS_ID 176U
-#define CAN_MSG_GR_WHEEL_SENSORS_DLC 8U
-#define CAN_MSG_GR_WHEEL_SENSORS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_GR_WHEEL_SENSORS_SIG_WHEEL_SPEED_RR_FACTOR 1.0f
-
-#define CAN_MSG_GR_WHEEL_SENSORS_SIG_WHEEL_SPEED_RL_FACTOR 1.0f
-
-#define CAN_MSG_GR_WHEEL_SENSORS_SIG_SUSP_TRAVEL_RR_FACTOR 0.001f
-
-#define CAN_MSG_GR_WHEEL_SENSORS_SIG_SUSP_TRAVEL_RL_FACTOR 0.001f
-
-typedef struct {
-    uint16_t Wheel_Speed_RR; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="rpm" */
-    uint16_t Wheel_Speed_RL; /* start_bit=23; length=16; factor=1.0; offset=0.0; unit="rpm" */
-    float Susp_Travel_RR; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="mm" */
-    float Susp_Travel_RL; /* start_bit=55; length=16; factor=0.001; offset=0.0; unit="mm" */
-} can_msg_GR_Wheel_Sensors_t;
-
-#define CAN_MSG_GR_MISC_SENSORS_ID 177U
-#define CAN_MSG_GR_MISC_SENSORS_DLC 8U
-#define CAN_MSG_GR_MISC_SENSORS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_GR_MISC_SENSORS_SIG_BRAKE_FACTOR 0.01f
-
-#define CAN_MSG_GR_MISC_SENSORS_SIG_JB_50A_FACTOR 0.01f
-
-#define CAN_MSG_GR_MISC_SENSORS_SIG_JB_200A_FACTOR 0.01f
-
-#define CAN_MSG_GR_MISC_SENSORS_SIG_SDC_FACTOR 1.0f
-
-typedef struct {
-    float Brake; /* start_bit=7; length=16; factor=0.01; offset=0.0; unit="bar" */
-    float JB_50A; /* start_bit=23; length=16; factor=0.01; offset=0.0; unit="A" */
-    float JB_200A; /* start_bit=39; length=16; factor=0.01; offset=0.0; unit="A" */
-    uint8_t SDC; /* start_bit=55; length=8; factor=1.0; offset=0.0; unit="Bool" */
-} can_msg_GR_Misc_Sensors_t;
-
-#define CAN_MSG_GR_LIQUID_SENSORS_ID 178U
-#define CAN_MSG_GR_LIQUID_SENSORS_DLC 8U
-#define CAN_MSG_GR_LIQUID_SENSORS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_GR_LIQUID_SENSORS_SIG_FLOW_SENSOR_FACTOR 1.0f
-
-#define CAN_MSG_GR_LIQUID_SENSORS_SIG_TEMP_1_FACTOR 0.001f
-
-#define CAN_MSG_GR_LIQUID_SENSORS_SIG_TEMP_2_FACTOR 0.001f
-
-typedef struct {
-    uint16_t Flow_Sensor; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="L/m" */
-    float Temp_1; /* start_bit=23; length=16; factor=0.001; offset=0.0; unit="degC" */
-    float Temp_2; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="degC" */
-} can_msg_GR_Liquid_Sensors_t;
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_ID 191U
-#define CAN_MSG_GR_SOFTWARE_STATUS_DLC 8U
-#define CAN_MSG_GR_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_CURRENT_STATE_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_PREVIOUS_REASON_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_NEXT_STATE_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_APPS_RECAL_STEP_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_BOARD_IS_STARTING_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_ADC_READY_FACTOR 1.0f
-
-typedef struct {
-    uint8_t GR_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t GR_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t GR_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t GR_APPS_Recal_Step; /* start_bit=31; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t GR_Board_Is_Starting; /* start_bit=39; length=8; factor=1.0; offset=0.0; unit="bool" */
-    uint8_t GR_ADC_Ready; /* start_bit=47; length=8; factor=1.0; offset=0.0; unit="bool" */
-} can_msg_GR_Software_Status_t;
-
 #define CAN_MSG_BM_BATTERY_STATUS_ID 16U
 #define CAN_MSG_BM_BATTERY_STATUS_DLC 8U
 #define CAN_MSG_BM_BATTERY_STATUS_CYCLE_TIME_MS 0U
@@ -323,6 +244,85 @@ typedef struct {
     uint8_t Storage_State; /* start_bit=24; length=8; factor=1.0; offset=0.0; unit="enum" */
     uint32_t Value_Bits; /* start_bit=32; length=32; factor=1.0; offset=0.0 */
 } can_msg_BM_Settings_Reply_t;
+
+#define CAN_MSG_GR_WHEEL_SENSORS_ID 176U
+#define CAN_MSG_GR_WHEEL_SENSORS_DLC 8U
+#define CAN_MSG_GR_WHEEL_SENSORS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GR_WHEEL_SENSORS_SIG_WHEEL_SPEED_RR_FACTOR 1.0f
+
+#define CAN_MSG_GR_WHEEL_SENSORS_SIG_WHEEL_SPEED_RL_FACTOR 1.0f
+
+#define CAN_MSG_GR_WHEEL_SENSORS_SIG_SUSP_TRAVEL_RR_FACTOR 0.001f
+
+#define CAN_MSG_GR_WHEEL_SENSORS_SIG_SUSP_TRAVEL_RL_FACTOR 0.001f
+
+typedef struct {
+    uint16_t Wheel_Speed_RR; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="rpm" */
+    uint16_t Wheel_Speed_RL; /* start_bit=23; length=16; factor=1.0; offset=0.0; unit="rpm" */
+    float Susp_Travel_RR; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="mm" */
+    float Susp_Travel_RL; /* start_bit=55; length=16; factor=0.001; offset=0.0; unit="mm" */
+} can_msg_GR_Wheel_Sensors_t;
+
+#define CAN_MSG_GR_MISC_SENSORS_ID 177U
+#define CAN_MSG_GR_MISC_SENSORS_DLC 8U
+#define CAN_MSG_GR_MISC_SENSORS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GR_MISC_SENSORS_SIG_BRAKE_FACTOR 0.01f
+
+#define CAN_MSG_GR_MISC_SENSORS_SIG_JB_50A_FACTOR 0.01f
+
+#define CAN_MSG_GR_MISC_SENSORS_SIG_JB_200A_FACTOR 0.01f
+
+#define CAN_MSG_GR_MISC_SENSORS_SIG_SDC_FACTOR 1.0f
+
+typedef struct {
+    float Brake; /* start_bit=7; length=16; factor=0.01; offset=0.0; unit="bar" */
+    float JB_50A; /* start_bit=23; length=16; factor=0.01; offset=0.0; unit="A" */
+    float JB_200A; /* start_bit=39; length=16; factor=0.01; offset=0.0; unit="A" */
+    uint8_t SDC; /* start_bit=55; length=8; factor=1.0; offset=0.0; unit="Bool" */
+} can_msg_GR_Misc_Sensors_t;
+
+#define CAN_MSG_GR_LIQUID_SENSORS_ID 178U
+#define CAN_MSG_GR_LIQUID_SENSORS_DLC 8U
+#define CAN_MSG_GR_LIQUID_SENSORS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GR_LIQUID_SENSORS_SIG_FLOW_SENSOR_FACTOR 1.0f
+
+#define CAN_MSG_GR_LIQUID_SENSORS_SIG_TEMP_1_FACTOR 0.001f
+
+#define CAN_MSG_GR_LIQUID_SENSORS_SIG_TEMP_2_FACTOR 0.001f
+
+typedef struct {
+    uint16_t Flow_Sensor; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="L/m" */
+    float Temp_1; /* start_bit=23; length=16; factor=0.001; offset=0.0; unit="degC" */
+    float Temp_2; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="degC" */
+} can_msg_GR_Liquid_Sensors_t;
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_ID 191U
+#define CAN_MSG_GR_SOFTWARE_STATUS_DLC 8U
+#define CAN_MSG_GR_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_CURRENT_STATE_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_PREVIOUS_REASON_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_NEXT_STATE_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_APPS_RECAL_STEP_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_BOARD_IS_STARTING_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_ADC_READY_FACTOR 1.0f
+
+typedef struct {
+    uint8_t GR_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t GR_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t GR_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t GR_APPS_Recal_Step; /* start_bit=31; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t GR_Board_Is_Starting; /* start_bit=39; length=8; factor=1.0; offset=0.0; unit="bool" */
+    uint8_t GR_ADC_Ready; /* start_bit=47; length=8; factor=1.0; offset=0.0; unit="bool" */
+} can_msg_GR_Software_Status_t;
 
 #define CAN_MSG_GIL_INV_DATA_1_ID 32U
 #define CAN_MSG_GIL_INV_DATA_1_DLC 8U
@@ -853,14 +853,11 @@ typedef struct {
 
 #define CAN_MSG_TTRL_TEMPERATURE_SIG_TT_RL_ZONE4_FACTOR 0.1f
 
-#define CAN_MSG_TTRL_TEMPERATURE_SIG_TT_RL_STATUS_FACTOR 1.0f
-
 typedef struct {
-    float TT_RL_Zone1; /* start_bit=7; length=8; factor=0.1; offset=0.0; unit="degC" */
-    float TT_RL_Zone2; /* start_bit=15; length=8; factor=0.1; offset=0.0; unit="degC" */
-    float TT_RL_Zone3; /* start_bit=23; length=8; factor=0.1; offset=0.0; unit="degC" */
-    float TT_RL_Zone4; /* start_bit=31; length=8; factor=0.1; offset=0.0; unit="degC" */
-    uint8_t TT_RL_status; /* start_bit=39; length=8; factor=1.0; offset=0.0; unit="hex" */
+    float TT_RL_Zone1; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RL_Zone2; /* start_bit=23; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RL_Zone3; /* start_bit=39; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RL_Zone4; /* start_bit=55; length=16; factor=0.1; offset=0.0; unit="degC" */
 } can_msg_TTRL_Temperature_t;
 
 #define CAN_MSG_TTRR_TEMPERATURE_ID 193U
@@ -875,66 +872,49 @@ typedef struct {
 
 #define CAN_MSG_TTRR_TEMPERATURE_SIG_TT_RR_ZONE4_FACTOR 0.1f
 
-#define CAN_MSG_TTRR_TEMPERATURE_SIG_TT_RR_STATUS_FACTOR 0.1f
-
 typedef struct {
-    float TT_RR_Zone1; /* start_bit=7; length=8; factor=0.1; offset=0.0; unit="degC" */
-    float TT_RR_Zone2; /* start_bit=15; length=8; factor=0.1; offset=0.0; unit="degC" */
-    float TT_RR_Zone3; /* start_bit=23; length=8; factor=0.1; offset=0.0; unit="degC" */
-    float TT_RR_Zone4; /* start_bit=31; length=8; factor=0.1; offset=0.0; unit="degC" */
-    float TT_RR_status; /* start_bit=39; length=8; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RR_Zone1; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RR_Zone2; /* start_bit=23; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RR_Zone3; /* start_bit=39; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_RR_Zone4; /* start_bit=55; length=16; factor=0.1; offset=0.0; unit="degC" */
 } can_msg_TTRR_Temperature_t;
 
 #define CAN_MSG_TTFL_TEMPERATURE_ID 194U
 #define CAN_MSG_TTFL_TEMPERATURE_DLC 8U
 #define CAN_MSG_TTFL_TEMPERATURE_CYCLE_TIME_MS 0U
 
-#define CAN_MSG_TTFL_TEMPERATURE_SIG_TYRE_TEMP_FL_FACTOR 0.1f
+#define CAN_MSG_TTFL_TEMPERATURE_SIG_TT_FL_ZONE1_FACTOR 0.1f
+
+#define CAN_MSG_TTFL_TEMPERATURE_SIG_TT_FL_ZONE2_FACTOR 0.1f
+
+#define CAN_MSG_TTFL_TEMPERATURE_SIG_TT_FL_ZONE3_FACTOR 0.1f
+
+#define CAN_MSG_TTFL_TEMPERATURE_SIG_TT_FL_ZONE4_FACTOR 0.1f
 
 typedef struct {
-    float Tyre_Temp_FL; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_FL_Zone1; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_FL_Zone2; /* start_bit=23; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_FL_Zone3; /* start_bit=39; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_FL_Zone4; /* start_bit=55; length=16; factor=0.1; offset=0.0; unit="degC" */
 } can_msg_TTFL_Temperature_t;
-
-#define CAN_MSG_TTFL_SOFTWARE_STATUS_ID 204U
-#define CAN_MSG_TTFL_SOFTWARE_STATUS_DLC 8U
-#define CAN_MSG_TTFL_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_TTFL_SOFTWARE_STATUS_SIG_TTFL_CURRENT_STATE_FACTOR 1.0f
-
-#define CAN_MSG_TTFL_SOFTWARE_STATUS_SIG_TTFL_PREVIOUS_REASON_FACTOR 1.0f
-
-#define CAN_MSG_TTFL_SOFTWARE_STATUS_SIG_TTFL_NEXT_STATE_FACTOR 1.0f
-
-typedef struct {
-    uint8_t TTFL_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t TTFL_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t TTFL_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
-} can_msg_TTFL_Software_Status_t;
 
 #define CAN_MSG_TTFR_TEMPERATURE_ID 195U
 #define CAN_MSG_TTFR_TEMPERATURE_DLC 8U
 #define CAN_MSG_TTFR_TEMPERATURE_CYCLE_TIME_MS 0U
 
-#define CAN_MSG_TTFR_TEMPERATURE_SIG_TYRE_TEMP_FR_FACTOR 0.1f
+#define CAN_MSG_TTFR_TEMPERATURE_SIG_TT_FR_ZONE1_FACTOR 0.1f
+
+#define CAN_MSG_TTFR_TEMPERATURE_SIG_TT_FR_ZONE2_FACTOR 0.1f
+
+#define CAN_MSG_TTFR_TEMPERATURE_SIG_TT_FR_ZONE3_FACTOR 0.1f
+
+#define CAN_MSG_TTFR_TEMPERATURE_SIG_TT_FR_ZONE4_FACTOR 0.1f
 
 typedef struct {
-    float Tyre_Temp_FR; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_FR_Zone1; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_FR_Zone2; /* start_bit=23; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_FR_Zone3; /* start_bit=39; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float TT_FR_Zone4; /* start_bit=55; length=16; factor=0.1; offset=0.0; unit="degC" */
 } can_msg_TTFR_Temperature_t;
-
-#define CAN_MSG_TTFR_SOFTWARE_STATUS_ID 205U
-#define CAN_MSG_TTFR_SOFTWARE_STATUS_DLC 8U
-#define CAN_MSG_TTFR_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_TTFR_SOFTWARE_STATUS_SIG_TTFR_CURRENT_STATE_FACTOR 1.0f
-
-#define CAN_MSG_TTFR_SOFTWARE_STATUS_SIG_TTFR_PREVIOUS_REASON_FACTOR 1.0f
-
-#define CAN_MSG_TTFR_SOFTWARE_STATUS_SIG_TTFR_NEXT_STATE_FACTOR 1.0f
-
-typedef struct {
-    uint8_t TTFR_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t TTFR_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t TTFR_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
-} can_msg_TTFR_Software_Status_t;
 
 #endif /* INC_CAN_SIGNAL_DEFS_H */

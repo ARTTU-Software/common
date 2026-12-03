@@ -8,7 +8,7 @@ NS_ :
 
 BS_:
 
-BU_: Gateway_Front Gateway_Rear BMS_Master GI_Left GI_Right Dashboard Telemetry INS Programming Charger Tyre_Temp
+BU_: Gateway_Front BMS_Master Gateway_Rear GI_Left GI_Right Dashboard Telemetry INS Programming Charger Tyre_Temp
 
 BO_ 160 GF_Wheel_Sensors: 8 Gateway_Front
  SG_ Wheel_Speed_FR : 7|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
@@ -36,31 +36,6 @@ BO_ 174 GF_Calibration_Values: 8 Gateway_Front
  SG_ GF_APPS_Max : 23|16@0+ (1.0, 0.0) [0.0|65535.0] "dec" Telemetry,Dashboard
  SG_ GF_Steer_Min : 39|16@0+ (1.0, 0.0) [0.0|65535.0] "dec" Telemetry,Dashboard
  SG_ GF_Steer_Max : 55|16@0+ (1.0, 0.0) [0.0|65535.0] "dec" Telemetry,Dashboard
-
-BO_ 176 GR_Wheel_Sensors: 8 Gateway_Rear
- SG_ Wheel_Speed_RR : 7|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
- SG_ Wheel_Speed_RL : 23|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
- SG_ Susp_Travel_RR : 39|16@0+ (0.001, 0.0) [0.0|65.535] "mm" Telemetry,GI_Left,GI_Right,BMS_Master
- SG_ Susp_Travel_RL : 55|16@0+ (0.001, 0.0) [0.0|65.535] "mm" Telemetry,GI_Left,GI_Right,BMS_Master
-
-BO_ 177 GR_Misc_Sensors: 8 Gateway_Rear
- SG_ Brake : 7|16@0+ (0.01, 0.0) [0.0|100.0] "bar" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
- SG_ JB_50A : 23|16@0- (0.01, 0.0) [-70.0|70.0] "A" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
- SG_ JB_200A : 39|16@0- (0.01, 0.0) [-300.0|300.0] "A" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
- SG_ SDC : 55|8@0+ (1.0, 0.0) [0.0|1.0] "Bool" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
-
-BO_ 178 GR_Liquid_Sensors: 8 Gateway_Rear
- SG_ Flow_Sensor : 7|16@0+ (1.0, 0.0) [0.0|100.0] "L/m" Telemetry
- SG_ Temp_1 : 23|16@0- (0.001, 0.0) [-10.0|100.0] "degC" Telemetry
- SG_ Temp_2 : 39|16@0- (0.001, 0.0) [-10.0|100.0] "degC" Telemetry
-
-BO_ 191 GR_Software_Status: 8 Gateway_Rear
- SG_ GR_Current_State : 7|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ GR_Previous_Reason : 15|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ GR_Next_State : 23|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ GR_APPS_Recal_Step : 31|8@0+ (1.0, 0.0) [0.0|3.0] "hex" Telemetry
- SG_ GR_Board_Is_Starting : 39|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
- SG_ GR_ADC_Ready : 47|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
 
 BO_ 16 BM_Battery_Status: 8 BMS_Master
  SG_ Battery_State : 7|8@0+ (1.0, 0.0) [0.0|5.0] "enum" Telemetry,Dashboard
@@ -110,6 +85,31 @@ BO_ 402 BM_Settings_Reply: 8 BMS_Master
  SG_ Result : 16|8@1+ (1.0, 0.0) [0.0|10.0] "enum" Programming,Telemetry
  SG_ Storage_State : 24|8@1+ (1.0, 0.0) [0.0|3.0] "enum" Programming,Telemetry
  SG_ Value_Bits : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "" Programming,Telemetry
+
+BO_ 176 GR_Wheel_Sensors: 8 Gateway_Rear
+ SG_ Wheel_Speed_RR : 7|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
+ SG_ Wheel_Speed_RL : 23|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
+ SG_ Susp_Travel_RR : 39|16@0+ (0.001, 0.0) [0.0|65.535] "mm" Telemetry,GI_Left,GI_Right,BMS_Master
+ SG_ Susp_Travel_RL : 55|16@0+ (0.001, 0.0) [0.0|65.535] "mm" Telemetry,GI_Left,GI_Right,BMS_Master
+
+BO_ 177 GR_Misc_Sensors: 8 Gateway_Rear
+ SG_ Brake : 7|16@0+ (0.01, 0.0) [0.0|100.0] "bar" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
+ SG_ JB_50A : 23|16@0- (0.01, 0.0) [-70.0|70.0] "A" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
+ SG_ JB_200A : 39|16@0- (0.01, 0.0) [-300.0|300.0] "A" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
+ SG_ SDC : 55|8@0+ (1.0, 0.0) [0.0|1.0] "Bool" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
+
+BO_ 178 GR_Liquid_Sensors: 8 Gateway_Rear
+ SG_ Flow_Sensor : 7|16@0+ (1.0, 0.0) [0.0|100.0] "L/m" Telemetry
+ SG_ Temp_1 : 23|16@0- (0.001, 0.0) [-10.0|100.0] "degC" Telemetry
+ SG_ Temp_2 : 39|16@0- (0.001, 0.0) [-10.0|100.0] "degC" Telemetry
+
+BO_ 191 GR_Software_Status: 8 Gateway_Rear
+ SG_ GR_Current_State : 7|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ GR_Previous_Reason : 15|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ GR_Next_State : 23|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ GR_APPS_Recal_Step : 31|8@0+ (1.0, 0.0) [0.0|3.0] "hex" Telemetry
+ SG_ GR_Board_Is_Starting : 39|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
+ SG_ GR_ADC_Ready : 47|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
 
 BO_ 32 GIL_Inv_Data_1: 8 GI_Left
  SG_ PWM_L : 7|16@0+ (1.0, 0.0) [0.0|1000.0] "raw" Telemetry
@@ -275,44 +275,38 @@ BO_ 2566869221 TC_Charger_Feedback: 8 Charger
  SG_ Reserved_Feedback : 55|16@0+ (1.0, 0.0) [0.0|65535.0] "raw" BMS_Master
 
 BO_ 192 TTRL_Temperature: 8 Tyre_Temp
- SG_ TT_RL_Zone1 : 7|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
- SG_ TT_RL_Zone2 : 15|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
- SG_ TT_RL_Zone3 : 23|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
- SG_ TT_RL_Zone4 : 31|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
- SG_ TT_RL_status : 39|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ TT_RL_Zone1 : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_RL_Zone2 : 23|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_RL_Zone3 : 39|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_RL_Zone4 : 55|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
 
 BO_ 193 TTRR_Temperature: 8 Tyre_Temp
- SG_ TT_RR_Zone1 : 7|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
- SG_ TT_RR_Zone2 : 15|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
- SG_ TT_RR_Zone3 : 23|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
- SG_ TT_RR_Zone4 : 31|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
- SG_ TT_RR_status : 39|8@0+ (0.1, 0.0) [-40.0|215.0] "degC" Telemetry
+ SG_ TT_RR_Zone1 : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_RR_Zone2 : 23|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_RR_Zone3 : 39|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_RR_Zone4 : 55|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
 
 BO_ 194 TTFL_Temperature: 8 Tyre_Temp
- SG_ Tyre_Temp_FL : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
-
-BO_ 204 TTFL_Software_Status: 8 Tyre_Temp
- SG_ TTFL_Current_State : 7|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ TTFL_Previous_Reason : 15|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ TTFL_Next_State : 23|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ TT_FL_Zone1 : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_FL_Zone2 : 23|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_FL_Zone3 : 39|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_FL_Zone4 : 55|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
 
 BO_ 195 TTFR_Temperature: 8 Tyre_Temp
- SG_ Tyre_Temp_FR : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
-
-BO_ 205 TTFR_Software_Status: 8 Tyre_Temp
- SG_ TTFR_Current_State : 7|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ TTFR_Previous_Reason : 15|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ TTFR_Next_State : 23|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ TT_FR_Zone1 : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_FR_Zone2 : 23|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_FR_Zone3 : 39|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
+ SG_ TT_FR_Zone4 : 55|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
 
 BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
 BA_DEF_DEF_ "GenMsgCycleTime" 0;
 BA_ "GenMsgCycleTime" BO_ 160 7;
 BA_ "GenMsgCycleTime" BO_ 161 7;
+BA_ "GenMsgCycleTime" BO_ 224 10;
+BA_ "GenMsgCycleTime" BO_ 179 10;
 BA_ "GenMsgCycleTime" BO_ 176 7;
 BA_ "GenMsgCycleTime" BO_ 177 7;
 BA_ "GenMsgCycleTime" BO_ 178 200;
-BA_ "GenMsgCycleTime" BO_ 224 10;
-BA_ "GenMsgCycleTime" BO_ 179 10;
 BA_ "GenMsgCycleTime" BO_ 32 20;
 BA_ "GenMsgCycleTime" BO_ 33 20;
 BA_ "GenMsgCycleTime" BO_ 48 20;
@@ -337,9 +331,6 @@ BA_ "GenMsgCycleTime" BO_ 195 100;
 VAL_ 175 GF_Current_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
 VAL_ 175 GF_Previous_Reason 0 "BOARD_FSM_REASON_NONE" 1 "BOARD_FSM_REASON_INIT_COMPLETE" 2 "BOARD_FSM_REASON_ADC_READY" 3 "BOARD_FSM_REASON_PROCESS_SENSORS_DONE" 4 "BOARD_FSM_REASON_OUTPUT_SENSORS_COMPLETE" 5 "BOARD_FSM_REASON_BOOTLOADER_REQUEST" 6 "BOARD_FSM_REASON_FORCE_FAULT" 7 "BOARD_FSM_REASON_INVALID_EVENT" ;
 VAL_ 175 GF_Next_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
-VAL_ 191 GR_Current_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
-VAL_ 191 GR_Previous_Reason 0 "BOARD_FSM_REASON_NONE" 1 "BOARD_FSM_REASON_INIT_COMPLETE" 2 "BOARD_FSM_REASON_ADC_READY" 3 "BOARD_FSM_REASON_PROCESS_SENSORS_DONE" 4 "BOARD_FSM_REASON_OUTPUT_SENSORS_COMPLETE" 5 "BOARD_FSM_REASON_BOOTLOADER_REQUEST" 6 "BOARD_FSM_REASON_FORCE_FAULT" 7 "BOARD_FSM_REASON_INVALID_EVENT" ;
-VAL_ 191 GR_Next_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
 VAL_ 16 Battery_State 0 "WAITING_FOR_PORT" 1 "STOPPED" 2 "ERROR" 3 "STARTING" 4 "WAITING_FOR_DATA" 5 "MONITORING" ;
 VAL_ 22 Charger_State 0 "DISABLED" 1 "READY" 2 "STARTING" 3 "ACTIVE" 4 "FAULT" 5 "COMPLETE" ;
 VAL_ 22 Charge_Phase 0 "IDLE" 1 "BULK" 2 "TAPER" 3 "VOLTAGE_HOLD" 4 "COMPLETE" ;
@@ -349,6 +340,9 @@ VAL_ 229 R2D_State 0 "FIRST_BUTTON" 1 "PRECHARGE" 2 "SECOND_BUTTON" 3 "BUZZING" 
 VAL_ 2550588916 Control 0 "ENABLE" 1 "STOP" ;
 VAL_ 402 Result 0 "OK" 1 "PARAM" 2 "NOT_INITIALIZED" 3 "BUSY" 4 "QUEUE_FULL" 5 "DUPLICATE_ID" 6 "FEATURE_DISABLED" 7 "CANCELLED" 8 "RTOS" 9 "IO" 10 "INTERLOCKED" ;
 VAL_ 402 Storage_State 0 "UNSET" 1 "SAVED" 2 "PENDING" 3 "NOT_CONFIRMED_SAVED" ;
+VAL_ 191 GR_Current_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
+VAL_ 191 GR_Previous_Reason 0 "BOARD_FSM_REASON_NONE" 1 "BOARD_FSM_REASON_INIT_COMPLETE" 2 "BOARD_FSM_REASON_ADC_READY" 3 "BOARD_FSM_REASON_PROCESS_SENSORS_DONE" 4 "BOARD_FSM_REASON_OUTPUT_SENSORS_COMPLETE" 5 "BOARD_FSM_REASON_BOOTLOADER_REQUEST" 6 "BOARD_FSM_REASON_FORCE_FAULT" 7 "BOARD_FSM_REASON_INVALID_EVENT" ;
+VAL_ 191 GR_Next_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
 VAL_ 34 GIL_Current_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_READY" 2 "BOARD_FSM_MODE_TORQUE_ACTIVE" 3 "BOARD_FSM_MODE_REGEN_ACTIVE" 4 "BOARD_FSM_MODE_PROGRAMMING" 5 "BOARD_FSM_MODE_BOOTLOADER" 6 "BOARD_FSM_MODE_FAULT" ;
 VAL_ 34 GIL_Previous_Reason 0 "BOARD_FSM_REASON_NONE" 1 "BOARD_FSM_REASON_INIT_COMPLETE" 2 "BOARD_FSM_REASON_ECU_DISABLE" 3 "BOARD_FSM_REASON_ECU_ENABLE" 4 "BOARD_FSM_REASON_ECU_REGEN" 5 "BOARD_FSM_REASON_PASS_THROUGH" 6 "BOARD_FSM_REASON_CAN_TIMEOUT" 7 "BOARD_FSM_REASON_INVALID_CMD" 8 "BOARD_FSM_REASON_BOOTLOADER_REQUEST" ;
 VAL_ 34 GIL_Next_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_READY" 2 "BOARD_FSM_MODE_TORQUE_ACTIVE" 3 "BOARD_FSM_MODE_REGEN_ACTIVE" 4 "BOARD_FSM_MODE_PROGRAMMING" 5 "BOARD_FSM_MODE_BOOTLOADER" 6 "BOARD_FSM_MODE_FAULT" ;
