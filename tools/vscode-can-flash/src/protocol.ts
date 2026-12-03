@@ -9,6 +9,12 @@ export const SUPPORTED_JSON_API = 1;
 export const NODE_NAMES = ["ECU", "GF", "GR", "GIL", "GIR", "DASH", "TELEM", "LVSOC", "PDM", "TEMP"] as const;
 export type NodeName = (typeof NODE_NAMES)[number];
 
+/** What each node is, for pickers. */
+export const NODE_TITLES: Record<NodeName, string> = {
+    ECU: "ECU", GF: "Gateway F", GR: "Gateway R", GIL: "GI L", GIR: "GI R", DASH: "Dashboard",
+    TELEM: "Telemetry", LVSOC: "LV SoC", PDM: "PDM", TEMP: "Temp sensor",
+};
+
 export type NodeMode = "app" | "bootloader";
 
 export interface VersionEvent { event: "version"; protocol: number; json_api: number; nodes: Record<string, number> }

@@ -15,13 +15,13 @@ live in `common/ota/tools/test`.
 ## Quick start
 
 1. Install the extension (see [Set up a computer](#set-up-a-computer-once)).
-2. Open a board repo in VS Code. The extension starts when it finds
-   `ota/tools/ota_flash.py` in the workspace.
+2. Open a board repo in VS Code, or the folder that holds all the board repos
+   (for example `ARTTU Software Dev`).
 3. Plug in the CAN adapter and power the car's CAN bus.
 4. Click `$(zap) Flash` in the status bar, or press `Ctrl+Alt+U` (`Cmd+Alt+U` on a Mac).
 
-The first time, the extension may ask which node this repo flashes and set up its
-Python environment (about a minute, once). After that, one click builds and flashes.
+The first time, the extension sets up its Python environment (about a minute, once).
+After that, one click builds and flashes.
 
 The green Play button in Run and Debug does not flash. It still starts your normal
 debug session. Use the Flash button or the shortcut instead.
@@ -31,10 +31,11 @@ debug session. Use the Flash button or the shortcut instead.
 | Where | What it does |
 |---|---|
 | Status bar `$(plug) CANable (COM6)` | The adapter this computer uses. Click to change it. |
-| Status bar `$(circuit-board) ECU` | The node this repo flashes. Click to change it. For Gateway and GI you pick the side here. |
-| Status bar `$(zap) Flash`, `Ctrl+Alt+U` / `Cmd+Alt+U` | Build the CMake preset, then flash the `.bin` over CAN. |
-| Activity bar, **ART TU CAN** | The nodes that answered the last scan. Right-click one for Show bootloader info, Enter bootloader, Start application, or Build and flash this node. |
-| Command palette, `ART TU:` | All of the above, plus *Flash over CAN without building*, *Flash over CAN, catching the bootloader at power-up*, *Build and flash every target of this repo*, *Scan CAN bus for nodes*, *Cancel CAN operation* and *Show CAN flash log*. |
+| Status bar `$(circuit-board) Telemetry · TELEM` | The board that Flash builds and flashes, and its node. Click to pick another board. A `$(warning)` means the board can't be flashed yet; hover to see why. |
+| Status bar `$(zap) Flash`, `Ctrl+Alt+U` / `Cmd+Alt+U` | Build the selected board, then flash its `.bin` over CAN. |
+| Activity bar, **ART TU CAN**, *Boards* | Every board in the opened folder, with what it still needs (ready, not built yet, no OTA). Click one to select it, ⚡ to build and flash it, right-click for *Flash without building* or *Open board repo in new window*. |
+| Activity bar, **ART TU CAN**, *CAN bus* | The nodes that answered the last scan. Right-click one for Show bootloader info, Enter bootloader, Start application, or Build and flash this node. |
+| Command palette, `ART TU:` | All of the above, plus *Pick board to flash*, *Add a board*, *Save the board list to settings*, *Build and flash several boards*, *Flash over CAN without building*, *Flash over CAN, catching the bootloader at power-up*, *Scan CAN bus for nodes*, *Cancel CAN operation* and *Show CAN flash log*. |
 
 While a flash runs, a notification shows the bytes sent, the speed in KB/s and a
 Cancel button. Cancel tells the node to stop. The node then stays in its
@@ -42,6 +43,48 @@ bootloader, which is safe, until you flash again or start the app.
 
 The output panel **ART TU CAN** (*ART TU: Show CAN flash log*) has the full log of
 every run.
+
+## All boards in one window
+
+Open `ARTTU Software Dev` (the folder with ECU, Telemetry, CAN-Gateway, common and
+the rest side by side) and the *Boards* panel lists every board repo in it. You
+don't have to open each repo on its own.
+
+The extension finds the boards by itself. For each repo folder directly inside
+the opened folder that is a CMake project, it takes the node from:
+
+1. the repo's own `arttuCan.targets` in its `.vscode/settings.json`, or else
+2. the folder name: `ECU` is ECU, `Telemetry` is TELEM, `Dashboard` is DASH,
+   `CAN-Gateway` is GF and GR, `Galvanic-Isolator` is GIL and GIR, and so on.
+
+Repos that match neither (BMS-Master, apps without CMake) are left out.
+
+The selected board follows the file you're editing: open a file in `ECU/` and the
+status bar switches to ECU. Pick a board from the status bar or the panel to choose
+one yourself.
+
+### Your own list, with node IDs
+
+To fix the list, rename boards or set a preset per side, run *ART TU: Save the board
+list to settings*. It writes what was found into `arttuCan.boards` in the opened
+folder's `.vscode/settings.json`, and from then on that list is used as it is:
+
+```jsonc
+"arttuCan.boards": [
+  { "path": "ECU", "node": "ECU" },
+  { "path": "Telemetry", "node": "TELEM" },
+  { "path": "CAN-Gateway", "node": "GF", "preset": "Debug-GF" },
+  { "path": "CAN-Gateway", "node": "GR", "preset": "Debug-GR", "name": "Gateway rear" }
+]
+```
+
+`path` is relative to the opened folder. `name`, `preset` and `binary` are optional.
+*ART TU: Add a board* adds an entry by picking the folder, node and preset from
+lists. Delete the setting to go back to automatic.
+
+If a board's repo has no `ota_flash.py` of its own (old `Drivers/common`), scans and
+the adapter search use the one in `common/` next to it. Flashing that board still
+needs its repo set up for OTA (see below); the *Boards* panel says what is missing.
 
 ## How flashing over CAN works
 
@@ -104,10 +147,13 @@ it on with `--bin`:
 By default Flash builds first. This is the same incremental build you get from the
 CMake build button, so only changed files are recompiled. The build runs:
 
-- through CMake Tools, when the target's preset is the active one, so it uses the
-  same environment as your normal builds;
-- as a `cmake --build --preset <preset>` task otherwise (for example the second
-  Gateway side). Set `arttuCan.cmakePath` if CMake is only reachable through the
+- through CMake Tools, when the board's repo is the folder you opened and its
+  preset is the active one, so it uses the same environment as your normal builds;
+- as a `cmake --build --preset <preset>` task in the board's repo otherwise (for
+  example any board when you opened `ARTTU Software Dev`, or the second Gateway
+  side). The task adds the STM32Cube extension's tools (ARM GCC, Ninja, CMake) to
+  the end of PATH, using the GCC version the build folder was set up with, so a
+  build set up by STM32Cube still finds `arm-none-eabi-gcc` and `arm-none-eabi-objcopy`. Set `arttuCan.cmakePath` if CMake is only reachable through the
   STM32Cube extension.
 
 If the build fails, nothing is flashed. Debug or Release is whatever the preset
@@ -129,8 +175,10 @@ The board repo tells the extension which node it is. In `.vscode/settings.json`:
 ]
 ```
 
-If the setting is missing, the first flash asks for the node and writes it for you.
-A target can also name a `binary` to flash a fixed file.
+If the setting is missing, the node comes from the folder name (see
+[All boards in one window](#all-boards-in-one-window)). *ART TU: Add a board* with
+only the repo open writes it here for you. A target can also name a `binary` to
+flash a fixed file.
 
 The board firmware also needs the OTA pieces from `common/ota` (details in
 `common/ota/README.md`):
@@ -245,7 +293,8 @@ The full log is in the **ART TU CAN** output panel.
 
 | Setting | Where it is stored | Default | What it does |
 |---|---|---|---|
-| `arttuCan.targets` | repo | `[]` (asks) | Which node(s) this repo flashes, and with which preset. |
+| `arttuCan.boards` | opened folder | `[]`: found automatically | The boards to list, each with its repo path, node, and optional name and preset. |
+| `arttuCan.targets` | repo | `[]`: from the folder name | Which node(s) this repo flashes, and with which preset. |
 | `arttuCan.adapter` | this computer | none (asks) | The CAN adapter to use. |
 | `arttuCan.bitrate` | repo | 500000 | CAN bitrate. |
 | `arttuCan.buildBeforeFlash` | either | true | Build before every flash. |
@@ -264,14 +313,16 @@ and exits. The events are listed in `common/ota/README.md`.
 
 | File | Job |
 |---|---|
-| `src/extension.ts` | Commands, status bar, adapter choice, the flash flow with progress and cancel. |
-| `src/build.ts` | Reads the targets, runs the build, finds the `.elf` and `.bin`. |
+| `src/extension.ts` | Commands, status bar, board and adapter choice, the flash flow with progress and cancel. |
+| `src/boards.ts` | Finds the boards, reads `arttuCan.boards`, checks what each board still needs. |
+| `src/boardsView.ts` | The *Boards* side panel. |
+| `src/build.ts` | Runs a board's build and finds the `.elf` and `.bin`. |
 | `src/presets.ts` | Reads `CMakePresets.json` to find each preset's build folder. |
 | `src/tool.ts` | Runs `ota_flash.py`, one run at a time, and checks its version. |
 | `src/protocol.ts` | Event types, the line parser, adapter arguments, node names. |
 | `src/env.ts`, `src/pyenv.ts` | Finds the flash script and sets up the Python environment. |
 | `src/messages.ts` | Turns error codes into the messages and buttons you see. |
-| `src/nodes.ts` | The ART TU CAN side panel. |
+| `src/nodes.ts` | The *CAN bus* side panel. |
 
 ## Develop
 

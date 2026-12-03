@@ -90,8 +90,8 @@ export function explainError(err: ErrorEvent, node: string): Explained {
 export const ACTION_LABELS: Record<FixAction, string> = {
     retryCatch: "Retry with power-cycle",
     selectAdapter: "Select adapter",
-    installDependencies: "Install packages",
-    selectTarget: "Select target",
+    installDependencies: "Reinstall Python packages",
+    selectTarget: "Pick board",
     showLog: "Show log",
     updateCommon: "How to update",
 };

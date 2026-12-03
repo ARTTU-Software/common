@@ -1,19 +1,13 @@
 /**
- * Finds the Python interpreter and this repo's own ota_flash.py.
+ * Finds the Python interpreter and the ota_flash.py to run.
  */
 
 import * as fs from "fs";
 import * as path from "path";
 import * as vscode from "vscode";
+import { readRepoSettings, toolInRepo } from "./boards";
 import { PythonCommand, PythonSetupError, ensureVenv, removeVenv } from "./pyenv";
 import { ToolLocation } from "./tool";
-
-/** Where ota_flash.py lives: in a board repo (common as submodule) and in common itself. */
-const TOOL_CANDIDATES = [
-    "Drivers/common/ota/tools/ota_flash.py",
-    "common/ota/tools/ota_flash.py",
-    "ota/tools/ota_flash.py",
-];
 
 export class SetupError extends Error {
     constructor(message: string, readonly fix?: "pythonPath" | "toolPath" | "updateCommon" | "showLog") {
@@ -21,29 +15,48 @@ export class SetupError extends Error {
     }
 }
 
-export async function findToolScript(folder: vscode.WorkspaceFolder): Promise<string> {
-    const configured = vscode.workspace.getConfiguration("arttuCan", folder.uri).get<string>("toolPath", "");
+/**
+ * A setting for one board repo. The repo's own .vscode/settings.json wins, so
+ * a board opened from a parent folder ("ARTTU Software Dev") still uses what
+ * its repo commits; then VS Code's user/workspace value; then the default.
+ */
+export function repoSetting<T>(root: string | undefined, key: string, fallback: T): T {
+    if (root !== undefined) {
+        const own = readRepoSettings(root)[`arttuCan.${key}`];
+        if (own !== undefined && own !== null && own !== "") {
+            return own as T;
+        }
+    }
+    const scope = root !== undefined ? vscode.Uri.file(root) : undefined;
+    return vscode.workspace.getConfiguration("arttuCan", scope).get<T>(key, fallback);
+}
+
+/**
+ * The ota_flash.py for a board repo: arttuCan.toolPath, else the repo's own copy
+ * (Drivers/common/ota/tools, so it matches the bootloader the repo builds), else
+ * `shared` (an ota_flash.py elsewhere in the opened folders, e.g. the common repo).
+ */
+export function findToolScript(root: string | undefined, shared: string | undefined): { script: string; borrowed: boolean } {
+    const configured = repoSetting(root, "toolPath", "");
     if (configured !== "") {
-        const full = path.isAbsolute(configured) ? configured : path.join(folder.uri.fsPath, configured);
+        const full = path.isAbsolute(configured) || root === undefined ? configured : path.join(root, configured);
         if (!fs.existsSync(full)) {
             throw new SetupError(`arttuCan.toolPath points to ${full}, which does not exist.`, "toolPath");
         }
-        return full;
+        return { script: full, borrowed: false };
     }
-    for (const rel of TOOL_CANDIDATES) {
-        const full = path.join(folder.uri.fsPath, rel);
-        if (fs.existsSync(full)) {
-            return full;
-        }
+    const own = root !== undefined ? toolInRepo(root) : undefined;
+    if (own !== undefined) {
+        return { script: own, borrowed: false };
     }
-    const found = await vscode.workspace.findFiles(
-        new vscode.RelativePattern(folder, "**/ota/tools/ota_flash.py"), "**/{build,node_modules,.git}/**", 2);
-    if (found.length > 0) {
-        return found[0].fsPath;
+    if (shared !== undefined) {
+        return { script: shared, borrowed: root !== undefined };
     }
     throw new SetupError(
-        "This repo has no ota/tools/ota_flash.py. Add or update the common submodule (Drivers/common), " +
-        "or set arttuCan.toolPath.", "updateCommon");
+        root !== undefined
+            ? `${path.basename(root)} has no Drivers/common/ota/tools/ota_flash.py. Update the common submodule, or set arttuCan.toolPath.`
+            : "No ota_flash.py in the opened folders. Open a board repo, or the folder that holds the board repos and common.",
+        "updateCommon");
 }
 
 interface PythonExtensionApi {
@@ -65,23 +78,19 @@ export function initPythonEnv(context: vscode.ExtensionContext, logLine: (line: 
     log = logLine;
 }
 
-export function managedVenvDir(): string | undefined {
-    return storageDir;
-}
-
 /** True when the user picked their own interpreter (arttuCan.pythonPath) instead of the managed venv. */
-export function usesOwnPython(folder: vscode.WorkspaceFolder): boolean {
-    return vscode.workspace.getConfiguration("arttuCan", folder.uri).get<string>("pythonPath", "") !== "";
+export function usesOwnPython(root?: string): boolean {
+    return repoSetting(root, "pythonPath", "") !== "";
 }
 
 /** Interpreters that can create the venv: the Python extension's choice first, then PATH. */
-async function baseInterpreters(folder: vscode.WorkspaceFolder): Promise<PythonCommand[]> {
+async function baseInterpreters(root?: string): Promise<PythonCommand[]> {
     const out: PythonCommand[] = [];
     const ext = vscode.extensions.getExtension<PythonExtensionApi>("ms-python.python");
     if (ext !== undefined) {
         try {
             const api = ext.isActive ? ext.exports : await ext.activate();
-            const active = api.environments?.getActiveEnvironmentPath(folder.uri);
+            const active = api.environments?.getActiveEnvironmentPath(root !== undefined ? vscode.Uri.file(root) : undefined);
             if (active !== undefined) {
                 const env = await api.environments?.resolveEnvironment(active);
                 const exe = env?.executable.uri?.fsPath;
@@ -105,8 +114,8 @@ async function baseInterpreters(folder: vscode.WorkspaceFolder): Promise<PythonC
  * arttuCan.pythonPath if set; otherwise the extension's own venv, created or
  * updated here (with a progress notification) when needed.
  */
-export async function findPython(folder: vscode.WorkspaceFolder, script: string): Promise<PythonCommand> {
-    const configured = vscode.workspace.getConfiguration("arttuCan", folder.uri).get<string>("pythonPath", "");
+export async function findPython(root: string | undefined, script: string): Promise<PythonCommand> {
+    const configured = repoSetting(root, "pythonPath", "");
     if (configured !== "") {
         return { python: configured, args: [] };
     }
@@ -117,7 +126,7 @@ export async function findPython(folder: vscode.WorkspaceFolder, script: string)
     const toolRequirements = path.join(path.dirname(script), "requirements.txt");
     const requirements = fs.existsSync(toolRequirements) ? toolRequirements : bundledRequirements;
     const dir = storageDir;
-    const bases = await baseInterpreters(folder);
+    const bases = await baseInterpreters(root);
     // One setup at a time, even if two commands ask at once.
     setup ??= (async () => {
         let progressResolve: (() => void) | undefined;
@@ -143,10 +152,11 @@ export async function findPython(folder: vscode.WorkspaceFolder, script: string)
     return { python: await setup, args: [] };
 }
 
-export async function locateTool(folder: vscode.WorkspaceFolder): Promise<ToolLocation> {
-    const script = await findToolScript(folder);
-    const py = await findPython(folder, script);
-    return { script, python: py.python, pythonArgs: py.args };
+/** Script and interpreter for a board repo (or, with no board, any tool in the opened folders). */
+export async function locateTool(root: string | undefined, shared: string | undefined): Promise<ToolLocation & { borrowed: boolean }> {
+    const { script, borrowed } = findToolScript(root, shared);
+    const py = await findPython(root, script);
+    return { script, python: py.python, pythonArgs: py.args, borrowed };
 }
 
 /** Deletes the managed venv so the next command rebuilds it. */
@@ -154,15 +164,4 @@ export function resetManagedPython(): void {
     if (storageDir !== undefined) {
         removeVenv(storageDir);
     }
-}
-
-/** The workspace folder to act on: the active editor's, else the first one with the tool. */
-export function activeFolder(): vscode.WorkspaceFolder | undefined {
-    const uri = vscode.window.activeTextEditor?.document.uri;
-    const fromEditor = uri !== undefined ? vscode.workspace.getWorkspaceFolder(uri) : undefined;
-    if (fromEditor !== undefined) {
-        return fromEditor;
-    }
-    const folders = vscode.workspace.workspaceFolders ?? [];
-    return folders.find((f) => TOOL_CANDIDATES.some((rel) => fs.existsSync(path.join(f.uri.fsPath, rel)))) ?? folders[0];
 }

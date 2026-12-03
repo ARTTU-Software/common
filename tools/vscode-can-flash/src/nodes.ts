@@ -1,5 +1,5 @@
 /**
- * "CAN nodes" side panel: what answered the last scan, this repo's targets first.
+ * "CAN bus" side panel: what answered the last scan, the nodes of the boards here first.
  */
 
 import * as vscode from "vscode";
@@ -64,7 +64,7 @@ export class NodesView implements vscode.TreeDataProvider<Item> {
         const t = new vscode.TreeItem(item.node,
             state.info ? vscode.TreeItemCollapsibleState.Expanded : vscode.TreeItemCollapsibleState.None);
         const mode = state.mode === undefined ? "not scanned" : state.mode === "silent" ? "no answer" : state.mode;
-        t.description = isTarget ? `${mode} · this repo` : mode;
+        t.description = isTarget ? `${mode} · board here` : mode;
         t.contextValue = isTarget ? "node.target" : "node.other";
         t.iconPath = new vscode.ThemeIcon(
             state.mode === "app" ? "pass" : state.mode === "bootloader" ? "debug-pause" : "circle-slash",
