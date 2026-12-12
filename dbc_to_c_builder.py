@@ -186,8 +186,15 @@ def parse_dbc(text: str) -> DbcModel:
 			)
 			continue
 
+	# Cycle times (BA_ "GenMsgCycleTime") come after the BO_ lines in a DBC,
+	# so attach them only once the whole file has been read.
+	for message in messages:
+		raw_id = message.frame_id | (0x80000000 if message.is_extended else 0)
+		message.cycle_time_ms = cycle_times.get(raw_id, 0)
+
 	if not nodes:
 		nodes = sorted({message.sender for message in messages})
+
 
 	return DbcModel(nodes=nodes, messages=messages)
 
