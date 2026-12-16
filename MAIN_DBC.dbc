@@ -8,7 +8,7 @@ NS_ :
 
 BS_:
 
-BU_: Gateway_Front BMS_Master Gateway_Rear GI_Left GI_Right Dashboard Telemetry INS Programming Charger Tyre_Temp
+BU_: Gateway_Front Gateway_Rear BMS_Master GI_Left GI_Right Dashboard Telemetry INS Programming Tyre_Temp
 
 BO_ 160 GF_Wheel_Sensors: 8 Gateway_Front
  SG_ Wheel_Speed_FR : 7|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
@@ -23,6 +23,11 @@ BO_ 161 GF_Misc_Sensors: 8 Gateway_Front
  SG_ R2D_BTN : 39|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,GI_Left,GI_Right,BMS_Master
  SG_ LAP_COUNT_START_BTN : 47|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,GI_Left,GI_Right,BMS_Master
 
+BO_ 162 GF_Strain_Sensors: 8 Gateway_Front
+ SG_ Strain_FR : 7|16@0- (1.0, 0.0) [-5000.0|5000.0] "ue" Telemetry
+ SG_ Strain_FL : 23|16@0- (1.0, 0.0) [-5000.0|5000.0] "ue" Telemetry
+ SG_ Kiel : 39|16@0- (0.1, 0.0) [-500.0|500.0] "Pa" Telemetry
+
 BO_ 175 GF_Software_Status: 8 Gateway_Front
  SG_ GF_Current_State : 7|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
  SG_ GF_Previous_Reason : 15|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
@@ -36,6 +41,45 @@ BO_ 174 GF_Calibration_Values: 8 Gateway_Front
  SG_ GF_APPS_Max : 23|16@0+ (1.0, 0.0) [0.0|65535.0] "dec" Telemetry,Dashboard
  SG_ GF_Steer_Min : 39|16@0+ (1.0, 0.0) [0.0|65535.0] "dec" Telemetry,Dashboard
  SG_ GF_Steer_Max : 55|16@0+ (1.0, 0.0) [0.0|65535.0] "dec" Telemetry,Dashboard
+
+BO_ 1569 GF_OTA_Rsp: 8 Gateway_Front
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Status : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Arg_2 : 16|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Arg_3 : 24|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Programming
+
+BO_ 176 GR_Wheel_Sensors: 8 Gateway_Rear
+ SG_ Wheel_Speed_RR : 7|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
+ SG_ Wheel_Speed_RL : 23|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
+ SG_ Susp_Travel_RR : 39|16@0+ (0.001, 0.0) [0.0|65.535] "mm" Telemetry,GI_Left,GI_Right,BMS_Master
+ SG_ Susp_Travel_RL : 55|16@0+ (0.001, 0.0) [0.0|65.535] "mm" Telemetry,GI_Left,GI_Right,BMS_Master
+
+BO_ 177 GR_Misc_Sensors: 8 Gateway_Rear
+ SG_ Brake : 7|16@0+ (0.01, 0.0) [0.0|100.0] "bar" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
+ SG_ Strain_RR : 23|16@0- (1.0, 0.0) [-5000.0|5000.0] "ue" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
+ SG_ Strain_RL : 39|16@0- (1.0, 0.0) [-5000.0|5000.0] "ue" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
+ SG_ SDC : 55|8@0+ (1.0, 0.0) [-500.0|500.0] "Bool" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
+
+BO_ 178 GR_Liquid_Sensors: 8 Gateway_Rear
+ SG_ Flow_Sensor : 7|16@0+ (1.0, 0.0) [0.0|100.0] "L/m" Telemetry
+ SG_ Temp_1 : 23|16@0- (0.001, 0.0) [-10.0|100.0] "degC" Telemetry
+ SG_ Temp_2 : 39|16@0- (0.001, 0.0) [-10.0|100.0] "degC" Telemetry
+
+BO_ 191 GR_Software_Status: 8 Gateway_Rear
+ SG_ GR_Current_State : 7|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ GR_Previous_Reason : 15|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ GR_Next_State : 23|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
+ SG_ GR_APPS_Recal_Step : 31|8@0+ (1.0, 0.0) [0.0|3.0] "hex" Telemetry
+ SG_ GR_Board_Is_Starting : 39|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
+ SG_ GR_ADC_Ready : 47|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
+
+BO_ 1585 GR_OTA_Rsp: 8 Gateway_Rear
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Status : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Arg_2 : 16|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Arg_3 : 24|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Programming
 
 BO_ 16 BM_Battery_Status: 8 BMS_Master
  SG_ Battery_State : 7|8@0+ (1.0, 0.0) [0.0|5.0] "enum" Telemetry,Dashboard
@@ -55,12 +99,12 @@ BO_ 22 BM_Charger_Status: 8 BMS_Master
  SG_ Command_Current : 63|8@0+ (100.0, 0.0) [0.0|20000.0] "mA" Telemetry,Dashboard
 
 BO_ 229 BM_Vehicle_Status: 8 BMS_Master
- SG_ Vehicle_State : 7|8@0+ (1.0, 0.0) [0.0|5.0] "enum" Telemetry,Dashboard
- SG_ Operating_Mode : 15|8@0+ (1.0, 0.0) [0.0|1.0] "enum" Telemetry,Dashboard
- SG_ R2D_State : 23|8@0+ (1.0, 0.0) [0.0|4.0] "enum" Telemetry,Dashboard
- SG_ Vehicle_Reason : 31|8@0+ (1.0, 0.0) [0.0|9.0] "enum" Telemetry,Dashboard
- SG_ Commanded_Outputs : 39|8@0+ (1.0, 0.0) [0.0|63.0] "bits" Telemetry,Dashboard
- SG_ Vehicle_Flags : 47|8@0+ (1.0, 0.0) [0.0|3.0] "bits" Telemetry,Dashboard
+ SG_ Vehicle_State : 7|8@0+ (1.0, 0.0) [0.0|5.0] "enum" Telemetry,Dashboard,Gateway
+ SG_ Operating_Mode : 15|8@0+ (1.0, 0.0) [0.0|1.0] "enum" Telemetry,Dashboard,Gateway
+ SG_ R2D_State : 23|8@0+ (1.0, 0.0) [0.0|4.0] "enum" Telemetry,Dashboard,Gateway
+ SG_ Vehicle_Reason : 31|8@0+ (1.0, 0.0) [0.0|9.0] "enum" Telemetry,Dashboard,Gateway
+ SG_ Commanded_Outputs : 39|8@0+ (1.0, 0.0) [0.0|63.0] "bits" Telemetry,Dashboard,Gateway
+ SG_ Vehicle_Flags : 47|8@0+ (1.0, 0.0) [0.0|3.0] "bits" Telemetry,Dashboard,Gateway
 
 BO_ 224 BM_Inverter_Command: 8 BMS_Master
  SG_ Motor_Enable : 0|8@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,GI_Left,GI_Right
@@ -86,31 +130,6 @@ BO_ 402 BM_Settings_Reply: 8 BMS_Master
  SG_ Storage_State : 24|8@1+ (1.0, 0.0) [0.0|3.0] "enum" Programming,Telemetry
  SG_ Value_Bits : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "" Programming,Telemetry
 
-BO_ 176 GR_Wheel_Sensors: 8 Gateway_Rear
- SG_ Wheel_Speed_RR : 7|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
- SG_ Wheel_Speed_RL : 23|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
- SG_ Susp_Travel_RR : 39|16@0+ (0.001, 0.0) [0.0|65.535] "mm" Telemetry,GI_Left,GI_Right,BMS_Master
- SG_ Susp_Travel_RL : 55|16@0+ (0.001, 0.0) [0.0|65.535] "mm" Telemetry,GI_Left,GI_Right,BMS_Master
-
-BO_ 177 GR_Misc_Sensors: 8 Gateway_Rear
- SG_ Brake : 7|16@0+ (0.01, 0.0) [0.0|100.0] "bar" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
- SG_ JB_50A : 23|16@0- (0.01, 0.0) [-70.0|70.0] "A" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
- SG_ JB_200A : 39|16@0- (0.01, 0.0) [-300.0|300.0] "A" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
- SG_ SDC : 55|8@0+ (1.0, 0.0) [0.0|1.0] "Bool" Telemetry,GI_Left,GI_Right,BMS_Master,PDM
-
-BO_ 178 GR_Liquid_Sensors: 8 Gateway_Rear
- SG_ Flow_Sensor : 7|16@0+ (1.0, 0.0) [0.0|100.0] "L/m" Telemetry
- SG_ Temp_1 : 23|16@0- (0.001, 0.0) [-10.0|100.0] "degC" Telemetry
- SG_ Temp_2 : 39|16@0- (0.001, 0.0) [-10.0|100.0] "degC" Telemetry
-
-BO_ 191 GR_Software_Status: 8 Gateway_Rear
- SG_ GR_Current_State : 7|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ GR_Previous_Reason : 15|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ GR_Next_State : 23|8@0+ (1.0, 0.0) [0.0|255.0] "hex" Telemetry
- SG_ GR_APPS_Recal_Step : 31|8@0+ (1.0, 0.0) [0.0|3.0] "hex" Telemetry
- SG_ GR_Board_Is_Starting : 39|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
- SG_ GR_ADC_Ready : 47|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
-
 BO_ 32 GIL_Inv_Data_1: 8 GI_Left
  SG_ PWM_L : 7|16@0+ (1.0, 0.0) [0.0|1000.0] "raw" Telemetry
  SG_ Input_Voltage_L : 23|16@0+ (0.1, 0.0) [0.0|410.0] "V" Telemetry
@@ -131,6 +150,13 @@ BO_ 34 GIL_Software_Status: 8 GI_Left
  SG_ GIL_CAN_Delta_MS : 39|16@0+ (1.0, 0.0) [0.0|65535.0] "hex" Telemetry
  SG_ GIL_Pass_Through_Flag : 55|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
  SG_ GIL_Board_Is_Starting : 63|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
+
+BO_ 1601 GIL_OTA_Rsp: 8 GI_Left
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Status : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Arg_2 : 16|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Arg_3 : 24|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Programming
 
 BO_ 48 GIR_Inv_Data_1: 8 GI_Right
  SG_ PWM_R : 7|16@0+ (1.0, 0.0) [0.0|1000.0] "raw" Telemetry
@@ -153,18 +179,25 @@ BO_ 50 GIR_Software_Status: 8 GI_Right
  SG_ GIR_Pass_Through_Flag : 55|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
  SG_ GIR_Board_Is_Starting : 63|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
 
+BO_ 1617 GIR_OTA_Rsp: 8 GI_Right
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Status : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Arg_2 : 16|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Arg_3 : 24|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Programming
+
 BO_ 208 DASH_Inputs: 8 Dashboard
- SG_ APPS_Recal : 0|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master
- SG_ Steering_Recal : 1|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master
- SG_ Suspension_Recal : 2|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master
- SG_ IMU_Recal : 3|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master
- SG_ Force_Cooling : 4|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master
- SG_ Motor_Control_On_Off : 5|1@1+ (1.0, 0.0) [0.0|1.0] "enum" Telemetry,BMS_Master
- SG_ Telemetry_SD_Toggle : 6|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master
- SG_ Telemetry_UDP_Toggle : 7|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master
- SG_ Motor_Control_Mode_Toggle : 15|8@0+ (1.0, 0.0) [0.0|255.0] "enum" Telemetry,BMS_Master
- SG_ Slip_Control_On_Off : 16|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master
- SG_ Lap_Reset_Btn : 17|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master
+ SG_ APPS_Recal : 0|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master,Gateway
+ SG_ Steering_Recal : 1|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master,Gateway
+ SG_ Suspension_Recal : 2|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master,Gateway
+ SG_ IMU_Recal : 3|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master,Gateway
+ SG_ Force_Cooling : 4|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master,Gateway
+ SG_ Motor_Control_On_Off : 5|1@1+ (1.0, 0.0) [0.0|1.0] "enum" Telemetry,BMS_Master,Gateway
+ SG_ Telemetry_SD_Toggle : 6|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master,Gateway
+ SG_ Telemetry_UDP_Toggle : 7|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master,Gateway
+ SG_ Motor_Control_Mode_Toggle : 15|8@0+ (1.0, 0.0) [0.0|255.0] "enum" Telemetry,BMS_Master,Gateway
+ SG_ Slip_Control_On_Off : 16|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master,Gateway
+ SG_ Lap_Reset_Btn : 17|1@1+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry,BMS_Master,Gateway
 
 BO_ 209 DASH_PID_Tune_1: 8 Dashboard
  SG_ Slip_Ctrl_Kp : 7|16@0+ (1.0, 0.0) [0.0|65535.0] "unit" Telemetry
@@ -177,6 +210,13 @@ BO_ 210 DASH_PID_Tune_2: 8 Dashboard
  SG_ Kp_TV_Yaw : 23|16@0+ (1.0, 0.0) [0.0|1500.0] "unit" Telemetry
  SG_ Slip_Steer_Th : 39|16@0+ (1.0, 0.0) [0.0|255.0] "deg" Telemetry
 
+BO_ 1633 DASH_OTA_Rsp: 8 Dashboard
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Status : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Arg_2 : 16|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Arg_3 : 24|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Programming
+
 BO_ 240 GPS_Angles: 8 Telemetry
  SG_ GPS_Speed : 0|16@1- (0.01, 0.0) [0.0|327.67] "m/s" BMS_Master
  SG_ GPS_Course : 16|16@1- (0.0001, 0.0) [-3.15|3.15] "rad" BMS_Master
@@ -185,6 +225,13 @@ BO_ 240 GPS_Angles: 8 Telemetry
 BO_ 241 Lap_Completed: 8 Telemetry
  SG_ Lap_Completed_Flag : 7|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Dashboard
  SG_ Lap_Count : 15|16@0+ (1.0, 0.0) [0.0|65535.0] "dec" Dashboard
+
+BO_ 1649 TELEM_OTA_Rsp: 8 Telemetry
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Status : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Arg_2 : 16|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Arg_3 : 24|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Programming
 
 BO_ 258 SBG_ECAN_MSG_STATUS_03: 6 INS
  SG_ SOLUTION : 0|32@1+ (1.0, 0.0) [0.0|4294967295.0] "" Telemetry
@@ -261,18 +308,86 @@ BO_ 401 BM_Settings_Request: 8 Programming
  SG_ Reserved : 16|16@1+ (1.0, 0.0) [0.0|0.0] "" BMS_Master
  SG_ Value_Bits : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "" BMS_Master
 
-BO_ 400 TIC_Switch_SDC: 8 Charger
- SG_ Charge_Switch : 0|8@1+ (1.0, 0.0) [0.0|1.0] "bool" BMS_Master
- SG_ SDC_Closed : 8|8@1+ (1.0, 0.0) [0.0|1.0] "bool" BMS_Master
- SG_ Reserved : 16|48@1+ (1.0, 0.0) [0.0|0.0] "" BMS_Master
+BO_ 1552 PRG_OTA_BM_Cmd: 8 Programming
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" BMS_Master
+ SG_ OTA_Info_Index : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" BMS_Master
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" BMS_Master
 
-BO_ 2566869221 TC_Charger_Feedback: 8 Charger
- SG_ Output_Voltage : 7|16@0+ (0.1, 0.0) [0.0|6553.5] "V" BMS_Master
- SG_ Current_Negative : 23|1@0+ (1.0, 0.0) [0.0|1.0] "bool" BMS_Master
- SG_ Current_Magnitude : 22|15@0+ (0.1, 0.0) [0.0|3276.7] "A" BMS_Master
- SG_ Raw_Status : 39|8@0+ (1.0, 0.0) [0.0|255.0] "bits" BMS_Master
- SG_ Raw_Temperature : 47|8@0+ (1.0, 0.0) [0.0|255.0] "raw" BMS_Master
- SG_ Reserved_Feedback : 55|16@0+ (1.0, 0.0) [0.0|65535.0] "raw" BMS_Master
+BO_ 1554 PRG_OTA_BM_Data: 8 Programming
+ SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" BMS_Master
+ SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" BMS_Master
+
+BO_ 1568 PRG_OTA_GF_Cmd: 8 Programming
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Gateway_Front
+ SG_ OTA_Info_Index : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Gateway_Front
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Gateway_Front
+
+BO_ 1570 PRG_OTA_GF_Data: 8 Programming
+ SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" Gateway_Front
+ SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" Gateway_Front
+
+BO_ 1584 PRG_OTA_GR_Cmd: 8 Programming
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Gateway_Rear
+ SG_ OTA_Info_Index : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Gateway_Rear
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Gateway_Rear
+
+BO_ 1586 PRG_OTA_GR_Data: 8 Programming
+ SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" Gateway_Rear
+ SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" Gateway_Rear
+
+BO_ 1600 PRG_OTA_GIL_Cmd: 8 Programming
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" GI_Left
+ SG_ OTA_Info_Index : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" GI_Left
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" GI_Left
+
+BO_ 1602 PRG_OTA_GIL_Data: 8 Programming
+ SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" GI_Left
+ SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" GI_Left
+
+BO_ 1616 PRG_OTA_GIR_Cmd: 8 Programming
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" GI_Right
+ SG_ OTA_Info_Index : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" GI_Right
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" GI_Right
+
+BO_ 1618 PRG_OTA_GIR_Data: 8 Programming
+ SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" GI_Right
+ SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" GI_Right
+
+BO_ 1632 PRG_OTA_DASH_Cmd: 8 Programming
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Dashboard
+ SG_ OTA_Info_Index : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Dashboard
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Dashboard
+
+BO_ 1634 PRG_OTA_DASH_Data: 8 Programming
+ SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" Dashboard
+ SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" Dashboard
+
+BO_ 1648 PRG_OTA_TELEM_Cmd: 8 Programming
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Telemetry
+ SG_ OTA_Info_Index : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Telemetry
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Telemetry
+
+BO_ 1650 PRG_OTA_TELEM_Data: 8 Programming
+ SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" Telemetry
+ SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" Telemetry
+
+BO_ 1680 PRG_OTA_PDM_Cmd: 8 Programming
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" PDM
+ SG_ OTA_Info_Index : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" PDM
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" PDM
+
+BO_ 1682 PRG_OTA_PDM_Data: 8 Programming
+ SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" PDM
+ SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" PDM
+
+BO_ 1696 PRG_OTA_TT_Cmd: 8 Programming
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Tyre_Temp
+ SG_ OTA_Info_Index : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Tyre_Temp
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Tyre_Temp
+
+BO_ 1698 PRG_OTA_TT_Data: 8 Programming
+ SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" Tyre_Temp
+ SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" Tyre_Temp
 
 BO_ 192 TTRL_Temperature: 8 Tyre_Temp
  SG_ TT_RL_Zone1 : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
@@ -302,11 +417,12 @@ BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
 BA_DEF_DEF_ "GenMsgCycleTime" 0;
 BA_ "GenMsgCycleTime" BO_ 160 7;
 BA_ "GenMsgCycleTime" BO_ 161 7;
-BA_ "GenMsgCycleTime" BO_ 224 10;
-BA_ "GenMsgCycleTime" BO_ 179 10;
+BA_ "GenMsgCycleTime" BO_ 162 10;
 BA_ "GenMsgCycleTime" BO_ 176 7;
 BA_ "GenMsgCycleTime" BO_ 177 7;
 BA_ "GenMsgCycleTime" BO_ 178 200;
+BA_ "GenMsgCycleTime" BO_ 224 10;
+BA_ "GenMsgCycleTime" BO_ 179 10;
 BA_ "GenMsgCycleTime" BO_ 32 20;
 BA_ "GenMsgCycleTime" BO_ 33 20;
 BA_ "GenMsgCycleTime" BO_ 48 20;
@@ -323,14 +439,21 @@ BA_ "GenMsgCycleTime" BO_ 311 20;
 BA_ "GenMsgCycleTime" BO_ 313 20;
 BA_ "GenMsgCycleTime" BO_ 372 200;
 BA_ "GenMsgCycleTime" BO_ 374 200;
-BA_ "GenMsgCycleTime" BO_ 400 100;
 BA_ "GenMsgCycleTime" BO_ 192 100;
 BA_ "GenMsgCycleTime" BO_ 193 100;
 BA_ "GenMsgCycleTime" BO_ 194 100;
 BA_ "GenMsgCycleTime" BO_ 195 100;
+VAL_ 162 Kiel 32767 "NOT_AVAILABLE" ;
 VAL_ 175 GF_Current_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
 VAL_ 175 GF_Previous_Reason 0 "BOARD_FSM_REASON_NONE" 1 "BOARD_FSM_REASON_INIT_COMPLETE" 2 "BOARD_FSM_REASON_ADC_READY" 3 "BOARD_FSM_REASON_PROCESS_SENSORS_DONE" 4 "BOARD_FSM_REASON_OUTPUT_SENSORS_COMPLETE" 5 "BOARD_FSM_REASON_BOOTLOADER_REQUEST" 6 "BOARD_FSM_REASON_FORCE_FAULT" 7 "BOARD_FSM_REASON_INVALID_EVENT" ;
 VAL_ 175 GF_Next_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
+VAL_ 1569 OTA_Op 1 "PING" 2 "INFO" 3 "START" 4 "DATA_ACK" 5 "END" 6 "ABORT" 7 "RESET" 8 "STATUS" 16 "ENTER" ;
+VAL_ 1569 OTA_Status 0 "OK" 1 "ERR_STATE" 2 "ERR_SIZE" 3 "ERR_ERASE" 4 "ERR_WRITE" 5 "ERR_VERIFY" 6 "ERR_CRC" 7 "ERR_VECTOR" 8 "ERR_SEQ" 9 "ERR_NOT_SAFE" 10 "ERR_UNKNOWN_OP" 11 "ERR_ARG" 12 "ERR_INCOMPLETE" ;
+VAL_ 191 GR_Current_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
+VAL_ 191 GR_Previous_Reason 0 "BOARD_FSM_REASON_NONE" 1 "BOARD_FSM_REASON_INIT_COMPLETE" 2 "BOARD_FSM_REASON_ADC_READY" 3 "BOARD_FSM_REASON_PROCESS_SENSORS_DONE" 4 "BOARD_FSM_REASON_OUTPUT_SENSORS_COMPLETE" 5 "BOARD_FSM_REASON_BOOTLOADER_REQUEST" 6 "BOARD_FSM_REASON_FORCE_FAULT" 7 "BOARD_FSM_REASON_INVALID_EVENT" ;
+VAL_ 191 GR_Next_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
+VAL_ 1585 OTA_Op 1 "PING" 2 "INFO" 3 "START" 4 "DATA_ACK" 5 "END" 6 "ABORT" 7 "RESET" 8 "STATUS" 16 "ENTER" ;
+VAL_ 1585 OTA_Status 0 "OK" 1 "ERR_STATE" 2 "ERR_SIZE" 3 "ERR_ERASE" 4 "ERR_WRITE" 5 "ERR_VERIFY" 6 "ERR_CRC" 7 "ERR_VECTOR" 8 "ERR_SEQ" 9 "ERR_NOT_SAFE" 10 "ERR_UNKNOWN_OP" 11 "ERR_ARG" 12 "ERR_INCOMPLETE" ;
 VAL_ 16 Battery_State 0 "WAITING_FOR_PORT" 1 "STOPPED" 2 "ERROR" 3 "STARTING" 4 "WAITING_FOR_DATA" 5 "MONITORING" ;
 VAL_ 22 Charger_State 0 "DISABLED" 1 "READY" 2 "STARTING" 3 "ACTIVE" 4 "FAULT" 5 "COMPLETE" ;
 VAL_ 22 Charge_Phase 0 "IDLE" 1 "BULK" 2 "TAPER" 3 "VOLTAGE_HOLD" 4 "COMPLETE" ;
@@ -340,19 +463,19 @@ VAL_ 229 R2D_State 0 "FIRST_BUTTON" 1 "PRECHARGE" 2 "SECOND_BUTTON" 3 "BUZZING" 
 VAL_ 2550588916 Control 0 "ENABLE" 1 "STOP" ;
 VAL_ 402 Result 0 "OK" 1 "PARAM" 2 "NOT_INITIALIZED" 3 "BUSY" 4 "QUEUE_FULL" 5 "DUPLICATE_ID" 6 "FEATURE_DISABLED" 7 "CANCELLED" 8 "RTOS" 9 "IO" 10 "INTERLOCKED" ;
 VAL_ 402 Storage_State 0 "UNSET" 1 "SAVED" 2 "PENDING" 3 "NOT_CONFIRMED_SAVED" ;
-VAL_ 191 GR_Current_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
-VAL_ 191 GR_Previous_Reason 0 "BOARD_FSM_REASON_NONE" 1 "BOARD_FSM_REASON_INIT_COMPLETE" 2 "BOARD_FSM_REASON_ADC_READY" 3 "BOARD_FSM_REASON_PROCESS_SENSORS_DONE" 4 "BOARD_FSM_REASON_OUTPUT_SENSORS_COMPLETE" 5 "BOARD_FSM_REASON_BOOTLOADER_REQUEST" 6 "BOARD_FSM_REASON_FORCE_FAULT" 7 "BOARD_FSM_REASON_INVALID_EVENT" ;
-VAL_ 191 GR_Next_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_IDLE" 2 "BOARD_FSM_MODE_PROCESS_SENSORS" 3 "BOARD_FSM_MODE_OUTPUT_SENSORS" 4 "BOARD_FSM_MODE_BOOTLOADER" 5 "BOARD_FSM_MODE_FAULT" ;
 VAL_ 34 GIL_Current_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_READY" 2 "BOARD_FSM_MODE_TORQUE_ACTIVE" 3 "BOARD_FSM_MODE_REGEN_ACTIVE" 4 "BOARD_FSM_MODE_PROGRAMMING" 5 "BOARD_FSM_MODE_BOOTLOADER" 6 "BOARD_FSM_MODE_FAULT" ;
 VAL_ 34 GIL_Previous_Reason 0 "BOARD_FSM_REASON_NONE" 1 "BOARD_FSM_REASON_INIT_COMPLETE" 2 "BOARD_FSM_REASON_ECU_DISABLE" 3 "BOARD_FSM_REASON_ECU_ENABLE" 4 "BOARD_FSM_REASON_ECU_REGEN" 5 "BOARD_FSM_REASON_PASS_THROUGH" 6 "BOARD_FSM_REASON_CAN_TIMEOUT" 7 "BOARD_FSM_REASON_INVALID_CMD" 8 "BOARD_FSM_REASON_BOOTLOADER_REQUEST" ;
 VAL_ 34 GIL_Next_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_READY" 2 "BOARD_FSM_MODE_TORQUE_ACTIVE" 3 "BOARD_FSM_MODE_REGEN_ACTIVE" 4 "BOARD_FSM_MODE_PROGRAMMING" 5 "BOARD_FSM_MODE_BOOTLOADER" 6 "BOARD_FSM_MODE_FAULT" ;
+VAL_ 1601 OTA_Op 1 "PING" 2 "INFO" 3 "START" 4 "DATA_ACK" 5 "END" 6 "ABORT" 7 "RESET" 8 "STATUS" 16 "ENTER" ;
+VAL_ 1601 OTA_Status 0 "OK" 1 "ERR_STATE" 2 "ERR_SIZE" 3 "ERR_ERASE" 4 "ERR_WRITE" 5 "ERR_VERIFY" 6 "ERR_CRC" 7 "ERR_VECTOR" 8 "ERR_SEQ" 9 "ERR_NOT_SAFE" 10 "ERR_UNKNOWN_OP" 11 "ERR_ARG" 12 "ERR_INCOMPLETE" ;
 VAL_ 50 GIR_Current_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_READY" 2 "BOARD_FSM_MODE_TORQUE_ACTIVE" 3 "BOARD_FSM_MODE_REGEN_ACTIVE" 4 "BOARD_FSM_MODE_PROGRAMMING" 5 "BOARD_FSM_MODE_BOOTLOADER" 6 "BOARD_FSM_MODE_FAULT" ;
 VAL_ 50 GIR_Previous_Reason 0 "BOARD_FSM_REASON_NONE" 1 "BOARD_FSM_REASON_INIT_COMPLETE" 2 "BOARD_FSM_REASON_ECU_DISABLE" 3 "BOARD_FSM_REASON_ECU_ENABLE" 4 "BOARD_FSM_REASON_ECU_REGEN" 5 "BOARD_FSM_REASON_PASS_THROUGH" 6 "BOARD_FSM_REASON_CAN_TIMEOUT" 7 "BOARD_FSM_REASON_INVALID_CMD" 8 "BOARD_FSM_REASON_BOOTLOADER_REQUEST" ;
 VAL_ 50 GIR_Next_State 0 "BOARD_FSM_MODE_INIT" 1 "BOARD_FSM_MODE_READY" 2 "BOARD_FSM_MODE_TORQUE_ACTIVE" 3 "BOARD_FSM_MODE_REGEN_ACTIVE" 4 "BOARD_FSM_MODE_PROGRAMMING" 5 "BOARD_FSM_MODE_BOOTLOADER" 6 "BOARD_FSM_MODE_FAULT" ;
+VAL_ 1617 OTA_Op 1 "PING" 2 "INFO" 3 "START" 4 "DATA_ACK" 5 "END" 6 "ABORT" 7 "RESET" 8 "STATUS" 16 "ENTER" ;
+VAL_ 1617 OTA_Status 0 "OK" 1 "ERR_STATE" 2 "ERR_SIZE" 3 "ERR_ERASE" 4 "ERR_WRITE" 5 "ERR_VERIFY" 6 "ERR_CRC" 7 "ERR_VECTOR" 8 "ERR_SEQ" 9 "ERR_NOT_SAFE" 10 "ERR_UNKNOWN_OP" 11 "ERR_ARG" 12 "ERR_INCOMPLETE" ;
 VAL_ 208 Motor_Control_On_Off 0 "OFF" 1 "ON" ;
 VAL_ 208 Telemetry_SD_Toggle 0 "OFF" 1 "ON" ;
 VAL_ 208 Telemetry_UDP_Toggle 0 "OFF" 1 "ON" ;
 VAL_ 208 Slip_Control_On_Off 0 "OFF" 1 "ON" ;
-VAL_ 400 Charge_Switch 0 "OFF" 1 "ON" ;
-VAL_ 400 SDC_Closed 0 "OPEN" 1 "CLOSED" ;
-VAL_ 2566869221 Current_Negative 0 "POSITIVE" 1 "NEGATIVE" ;
+VAL_ 1633 OTA_Op 1 "PING" 2 "INFO" 3 "START" 4 "DATA_ACK" 5 "END" 6 "ABORT" 7 "RESET" 8 "STATUS" 16 "ENTER" ;
+VAL_ 1633 OTA_Status 0 "OK" 1 "ERR_STATE" 2 "ERR_SIZE" 3 "ERR_ERASE" 4 "ERR_WRITE" 5 "ERR_VERIFY" 6 "ERR_CRC" 7 "ERR_VECTOR" 8 "ERR_SEQ" 9 "ERR_NOT_SAFE" 10 "ERR_UNKNOWN_OP" 11 "ERR_ARG" 12 "ERR_INCOMPLETE" ;

@@ -1,5 +1,5 @@
 {
-  "workbook_sha256": "907a73540581a683cab2ed5adec9113319822aa96e97eb4d83f902bb09ea6858",
+  "workbook_sha256": "d3e9eda1c6089fafcc55762b198b04e8915c8e055d16c9f766215f51eccc27ee",
   "generators": {
     "dbc_to_c_builder.py": "1365c80d04e2a577f820e4bedb0ed588905164e17ad0cf531d526ec73a1309ae",
     "tools/can_sync/download.py": "81da43dd01d4e0c837c5661aa0ab1760ebca3ee8b1fdf8cc1b008c22920647e5",
@@ -8,8 +8,8 @@
     "tools/can_sync/requirements.txt": "1cf30132f44e528c7708bc785838a3d6fcc80d92d13e32d0d7d841eccb7f205b"
   },
   "outputs": {
-    "MAIN_DBC.dbc": "3e6faa6a078228d9d644a5be5a89b22e956af7e56583beb65db31cbd87cb6183",
-    "drivers/can/can_signal_defs.h": "9a5d5f32b1b9c4a8790d8c0ec26ca976281fb3493b8f7ac1d5d785728395d948",
-    "drivers/can/can_board_defs.h": "cfd7886ebd492c525725d03b46a96d03beea9e2b742447ba9ff2fb57de462f89"
+    "MAIN_DBC.dbc": "c3e3453bf7d491e275375b3d05aa169cf7e5a762bc9320dec93aaf9193f8617b",
+    "drivers/can/can_signal_defs.h": "9a548e301850c4924ce34ea966b0a9fc87fb36ff8b161504b959b4a4ac7e9b44",
+    "drivers/can/can_board_defs.h": "2c990834a5be1d0196405ce9f959361f93d1781878c52fa6a0f583c6e3f737b9"
   }
 }

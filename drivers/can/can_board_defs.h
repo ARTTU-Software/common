@@ -8,9 +8,19 @@
 typedef struct {
     can_msg_GF_Wheel_Sensors_t GF_Wheel_Sensors;
     can_msg_GF_Misc_Sensors_t GF_Misc_Sensors;
+    can_msg_GF_Strain_Sensors_t GF_Strain_Sensors;
     can_msg_GF_Software_Status_t GF_Software_Status;
     can_msg_GF_Calibration_Values_t GF_Calibration_Values;
+    can_msg_GF_OTA_Rsp_t GF_OTA_Rsp;
 } can_board_Gateway_Front_t;
+
+typedef struct {
+    can_msg_GR_Wheel_Sensors_t GR_Wheel_Sensors;
+    can_msg_GR_Misc_Sensors_t GR_Misc_Sensors;
+    can_msg_GR_Liquid_Sensors_t GR_Liquid_Sensors;
+    can_msg_GR_Software_Status_t GR_Software_Status;
+    can_msg_GR_OTA_Rsp_t GR_OTA_Rsp;
+} can_board_Gateway_Rear_t;
 
 typedef struct {
     can_msg_BM_Battery_Status_t BM_Battery_Status;
@@ -23,33 +33,30 @@ typedef struct {
 } can_board_BMS_Master_t;
 
 typedef struct {
-    can_msg_GR_Wheel_Sensors_t GR_Wheel_Sensors;
-    can_msg_GR_Misc_Sensors_t GR_Misc_Sensors;
-    can_msg_GR_Liquid_Sensors_t GR_Liquid_Sensors;
-    can_msg_GR_Software_Status_t GR_Software_Status;
-} can_board_Gateway_Rear_t;
-
-typedef struct {
     can_msg_GIL_Inv_Data_1_t GIL_Inv_Data_1;
     can_msg_GIL_Inv_Data_2_t GIL_Inv_Data_2;
     can_msg_GIL_Software_Status_t GIL_Software_Status;
+    can_msg_GIL_OTA_Rsp_t GIL_OTA_Rsp;
 } can_board_GI_Left_t;
 
 typedef struct {
     can_msg_GIR_Inv_Data_1_t GIR_Inv_Data_1;
     can_msg_GIR_Inv_Data_2_t GIR_Inv_Data_2;
     can_msg_GIR_Software_Status_t GIR_Software_Status;
+    can_msg_GIR_OTA_Rsp_t GIR_OTA_Rsp;
 } can_board_GI_Right_t;
 
 typedef struct {
     can_msg_DASH_Inputs_t DASH_Inputs;
     can_msg_DASH_PID_Tune_1_t DASH_PID_Tune_1;
     can_msg_DASH_PID_Tune_2_t DASH_PID_Tune_2;
+    can_msg_DASH_OTA_Rsp_t DASH_OTA_Rsp;
 } can_board_Dashboard_t;
 
 typedef struct {
     can_msg_GPS_Angles_t GPS_Angles;
     can_msg_Lap_Completed_t Lap_Completed;
+    can_msg_TELEM_OTA_Rsp_t TELEM_OTA_Rsp;
 } can_board_Telemetry_t;
 
 typedef struct {
@@ -70,12 +77,25 @@ typedef struct {
     can_msg_PRG_Bootloader_t PRG_Bootloader;
     can_msg_PRG_Inverter_t PRG_Inverter;
     can_msg_BM_Settings_Request_t BM_Settings_Request;
+    can_msg_PRG_OTA_BM_Cmd_t PRG_OTA_BM_Cmd;
+    can_msg_PRG_OTA_BM_Data_t PRG_OTA_BM_Data;
+    can_msg_PRG_OTA_GF_Cmd_t PRG_OTA_GF_Cmd;
+    can_msg_PRG_OTA_GF_Data_t PRG_OTA_GF_Data;
+    can_msg_PRG_OTA_GR_Cmd_t PRG_OTA_GR_Cmd;
+    can_msg_PRG_OTA_GR_Data_t PRG_OTA_GR_Data;
+    can_msg_PRG_OTA_GIL_Cmd_t PRG_OTA_GIL_Cmd;
+    can_msg_PRG_OTA_GIL_Data_t PRG_OTA_GIL_Data;
+    can_msg_PRG_OTA_GIR_Cmd_t PRG_OTA_GIR_Cmd;
+    can_msg_PRG_OTA_GIR_Data_t PRG_OTA_GIR_Data;
+    can_msg_PRG_OTA_DASH_Cmd_t PRG_OTA_DASH_Cmd;
+    can_msg_PRG_OTA_DASH_Data_t PRG_OTA_DASH_Data;
+    can_msg_PRG_OTA_TELEM_Cmd_t PRG_OTA_TELEM_Cmd;
+    can_msg_PRG_OTA_TELEM_Data_t PRG_OTA_TELEM_Data;
+    can_msg_PRG_OTA_PDM_Cmd_t PRG_OTA_PDM_Cmd;
+    can_msg_PRG_OTA_PDM_Data_t PRG_OTA_PDM_Data;
+    can_msg_PRG_OTA_TT_Cmd_t PRG_OTA_TT_Cmd;
+    can_msg_PRG_OTA_TT_Data_t PRG_OTA_TT_Data;
 } can_board_Programming_t;
-
-typedef struct {
-    can_msg_TIC_Switch_SDC_t TIC_Switch_SDC;
-    can_msg_TC_Charger_Feedback_t TC_Charger_Feedback;
-} can_board_Charger_t;
 
 typedef struct {
     can_msg_TTRL_Temperature_t TTRL_Temperature;

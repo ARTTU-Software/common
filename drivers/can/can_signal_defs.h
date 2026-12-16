@@ -46,6 +46,22 @@ typedef struct {
     uint8_t LAP_COUNT_START_BTN; /* start_bit=47; length=8; factor=1.0; offset=0.0; unit="bool" */
 } can_msg_GF_Misc_Sensors_t;
 
+#define CAN_MSG_GF_STRAIN_SENSORS_ID 162U
+#define CAN_MSG_GF_STRAIN_SENSORS_DLC 8U
+#define CAN_MSG_GF_STRAIN_SENSORS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GF_STRAIN_SENSORS_SIG_STRAIN_FR_FACTOR 1.0f
+
+#define CAN_MSG_GF_STRAIN_SENSORS_SIG_STRAIN_FL_FACTOR 1.0f
+
+#define CAN_MSG_GF_STRAIN_SENSORS_SIG_KIEL_FACTOR 0.1f
+
+typedef struct {
+    int16_t Strain_FR; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="ue" */
+    int16_t Strain_FL; /* start_bit=23; length=16; factor=1.0; offset=0.0; unit="ue" */
+    float Kiel; /* start_bit=39; length=16; factor=0.1; offset=0.0; unit="Pa" */
+} can_msg_GF_Strain_Sensors_t;
+
 #define CAN_MSG_GF_SOFTWARE_STATUS_ID 175U
 #define CAN_MSG_GF_SOFTWARE_STATUS_DLC 8U
 #define CAN_MSG_GF_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
@@ -89,6 +105,129 @@ typedef struct {
     uint16_t GF_Steer_Min; /* start_bit=39; length=16; factor=1.0; offset=0.0; unit="dec" */
     uint16_t GF_Steer_Max; /* start_bit=55; length=16; factor=1.0; offset=0.0; unit="dec" */
 } can_msg_GF_Calibration_Values_t;
+
+#define CAN_MSG_GF_OTA_RSP_ID 1569U
+#define CAN_MSG_GF_OTA_RSP_DLC 8U
+#define CAN_MSG_GF_OTA_RSP_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GF_OTA_RSP_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_GF_OTA_RSP_SIG_OTA_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_GF_OTA_RSP_SIG_OTA_ARG_2_FACTOR 1.0f
+
+#define CAN_MSG_GF_OTA_RSP_SIG_OTA_ARG_3_FACTOR 1.0f
+
+#define CAN_MSG_GF_OTA_RSP_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Status; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Arg_2; /* start_bit=16; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint8_t OTA_Arg_3; /* start_bit=24; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_GF_OTA_Rsp_t;
+
+#define CAN_MSG_GR_WHEEL_SENSORS_ID 176U
+#define CAN_MSG_GR_WHEEL_SENSORS_DLC 8U
+#define CAN_MSG_GR_WHEEL_SENSORS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GR_WHEEL_SENSORS_SIG_WHEEL_SPEED_RR_FACTOR 1.0f
+
+#define CAN_MSG_GR_WHEEL_SENSORS_SIG_WHEEL_SPEED_RL_FACTOR 1.0f
+
+#define CAN_MSG_GR_WHEEL_SENSORS_SIG_SUSP_TRAVEL_RR_FACTOR 0.001f
+
+#define CAN_MSG_GR_WHEEL_SENSORS_SIG_SUSP_TRAVEL_RL_FACTOR 0.001f
+
+typedef struct {
+    uint16_t Wheel_Speed_RR; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="rpm" */
+    uint16_t Wheel_Speed_RL; /* start_bit=23; length=16; factor=1.0; offset=0.0; unit="rpm" */
+    float Susp_Travel_RR; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="mm" */
+    float Susp_Travel_RL; /* start_bit=55; length=16; factor=0.001; offset=0.0; unit="mm" */
+} can_msg_GR_Wheel_Sensors_t;
+
+#define CAN_MSG_GR_MISC_SENSORS_ID 177U
+#define CAN_MSG_GR_MISC_SENSORS_DLC 8U
+#define CAN_MSG_GR_MISC_SENSORS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GR_MISC_SENSORS_SIG_BRAKE_FACTOR 0.01f
+
+#define CAN_MSG_GR_MISC_SENSORS_SIG_STRAIN_RR_FACTOR 1.0f
+
+#define CAN_MSG_GR_MISC_SENSORS_SIG_STRAIN_RL_FACTOR 1.0f
+
+#define CAN_MSG_GR_MISC_SENSORS_SIG_SDC_FACTOR 1.0f
+
+typedef struct {
+    float Brake; /* start_bit=7; length=16; factor=0.01; offset=0.0; unit="bar" */
+    int16_t Strain_RR; /* start_bit=23; length=16; factor=1.0; offset=0.0; unit="ue" */
+    int16_t Strain_RL; /* start_bit=39; length=16; factor=1.0; offset=0.0; unit="ue" */
+    uint8_t SDC; /* start_bit=55; length=8; factor=1.0; offset=0.0; unit="Bool" */
+} can_msg_GR_Misc_Sensors_t;
+
+#define CAN_MSG_GR_LIQUID_SENSORS_ID 178U
+#define CAN_MSG_GR_LIQUID_SENSORS_DLC 8U
+#define CAN_MSG_GR_LIQUID_SENSORS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GR_LIQUID_SENSORS_SIG_FLOW_SENSOR_FACTOR 1.0f
+
+#define CAN_MSG_GR_LIQUID_SENSORS_SIG_TEMP_1_FACTOR 0.001f
+
+#define CAN_MSG_GR_LIQUID_SENSORS_SIG_TEMP_2_FACTOR 0.001f
+
+typedef struct {
+    uint16_t Flow_Sensor; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="L/m" */
+    float Temp_1; /* start_bit=23; length=16; factor=0.001; offset=0.0; unit="degC" */
+    float Temp_2; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="degC" */
+} can_msg_GR_Liquid_Sensors_t;
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_ID 191U
+#define CAN_MSG_GR_SOFTWARE_STATUS_DLC 8U
+#define CAN_MSG_GR_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_CURRENT_STATE_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_PREVIOUS_REASON_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_NEXT_STATE_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_APPS_RECAL_STEP_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_BOARD_IS_STARTING_FACTOR 1.0f
+
+#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_ADC_READY_FACTOR 1.0f
+
+typedef struct {
+    uint8_t GR_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t GR_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t GR_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t GR_APPS_Recal_Step; /* start_bit=31; length=8; factor=1.0; offset=0.0; unit="hex" */
+    uint8_t GR_Board_Is_Starting; /* start_bit=39; length=8; factor=1.0; offset=0.0; unit="bool" */
+    uint8_t GR_ADC_Ready; /* start_bit=47; length=8; factor=1.0; offset=0.0; unit="bool" */
+} can_msg_GR_Software_Status_t;
+
+#define CAN_MSG_GR_OTA_RSP_ID 1585U
+#define CAN_MSG_GR_OTA_RSP_DLC 8U
+#define CAN_MSG_GR_OTA_RSP_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GR_OTA_RSP_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_GR_OTA_RSP_SIG_OTA_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_GR_OTA_RSP_SIG_OTA_ARG_2_FACTOR 1.0f
+
+#define CAN_MSG_GR_OTA_RSP_SIG_OTA_ARG_3_FACTOR 1.0f
+
+#define CAN_MSG_GR_OTA_RSP_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Status; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Arg_2; /* start_bit=16; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint8_t OTA_Arg_3; /* start_bit=24; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_GR_OTA_Rsp_t;
 
 #define CAN_MSG_BM_BATTERY_STATUS_ID 16U
 #define CAN_MSG_BM_BATTERY_STATUS_DLC 8U
@@ -245,85 +384,6 @@ typedef struct {
     uint32_t Value_Bits; /* start_bit=32; length=32; factor=1.0; offset=0.0 */
 } can_msg_BM_Settings_Reply_t;
 
-#define CAN_MSG_GR_WHEEL_SENSORS_ID 176U
-#define CAN_MSG_GR_WHEEL_SENSORS_DLC 8U
-#define CAN_MSG_GR_WHEEL_SENSORS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_GR_WHEEL_SENSORS_SIG_WHEEL_SPEED_RR_FACTOR 1.0f
-
-#define CAN_MSG_GR_WHEEL_SENSORS_SIG_WHEEL_SPEED_RL_FACTOR 1.0f
-
-#define CAN_MSG_GR_WHEEL_SENSORS_SIG_SUSP_TRAVEL_RR_FACTOR 0.001f
-
-#define CAN_MSG_GR_WHEEL_SENSORS_SIG_SUSP_TRAVEL_RL_FACTOR 0.001f
-
-typedef struct {
-    uint16_t Wheel_Speed_RR; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="rpm" */
-    uint16_t Wheel_Speed_RL; /* start_bit=23; length=16; factor=1.0; offset=0.0; unit="rpm" */
-    float Susp_Travel_RR; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="mm" */
-    float Susp_Travel_RL; /* start_bit=55; length=16; factor=0.001; offset=0.0; unit="mm" */
-} can_msg_GR_Wheel_Sensors_t;
-
-#define CAN_MSG_GR_MISC_SENSORS_ID 177U
-#define CAN_MSG_GR_MISC_SENSORS_DLC 8U
-#define CAN_MSG_GR_MISC_SENSORS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_GR_MISC_SENSORS_SIG_BRAKE_FACTOR 0.01f
-
-#define CAN_MSG_GR_MISC_SENSORS_SIG_JB_50A_FACTOR 0.01f
-
-#define CAN_MSG_GR_MISC_SENSORS_SIG_JB_200A_FACTOR 0.01f
-
-#define CAN_MSG_GR_MISC_SENSORS_SIG_SDC_FACTOR 1.0f
-
-typedef struct {
-    float Brake; /* start_bit=7; length=16; factor=0.01; offset=0.0; unit="bar" */
-    float JB_50A; /* start_bit=23; length=16; factor=0.01; offset=0.0; unit="A" */
-    float JB_200A; /* start_bit=39; length=16; factor=0.01; offset=0.0; unit="A" */
-    uint8_t SDC; /* start_bit=55; length=8; factor=1.0; offset=0.0; unit="Bool" */
-} can_msg_GR_Misc_Sensors_t;
-
-#define CAN_MSG_GR_LIQUID_SENSORS_ID 178U
-#define CAN_MSG_GR_LIQUID_SENSORS_DLC 8U
-#define CAN_MSG_GR_LIQUID_SENSORS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_GR_LIQUID_SENSORS_SIG_FLOW_SENSOR_FACTOR 1.0f
-
-#define CAN_MSG_GR_LIQUID_SENSORS_SIG_TEMP_1_FACTOR 0.001f
-
-#define CAN_MSG_GR_LIQUID_SENSORS_SIG_TEMP_2_FACTOR 0.001f
-
-typedef struct {
-    uint16_t Flow_Sensor; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="L/m" */
-    float Temp_1; /* start_bit=23; length=16; factor=0.001; offset=0.0; unit="degC" */
-    float Temp_2; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="degC" */
-} can_msg_GR_Liquid_Sensors_t;
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_ID 191U
-#define CAN_MSG_GR_SOFTWARE_STATUS_DLC 8U
-#define CAN_MSG_GR_SOFTWARE_STATUS_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_CURRENT_STATE_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_PREVIOUS_REASON_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_NEXT_STATE_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_APPS_RECAL_STEP_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_BOARD_IS_STARTING_FACTOR 1.0f
-
-#define CAN_MSG_GR_SOFTWARE_STATUS_SIG_GR_ADC_READY_FACTOR 1.0f
-
-typedef struct {
-    uint8_t GR_Current_State; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t GR_Previous_Reason; /* start_bit=15; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t GR_Next_State; /* start_bit=23; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t GR_APPS_Recal_Step; /* start_bit=31; length=8; factor=1.0; offset=0.0; unit="hex" */
-    uint8_t GR_Board_Is_Starting; /* start_bit=39; length=8; factor=1.0; offset=0.0; unit="bool" */
-    uint8_t GR_ADC_Ready; /* start_bit=47; length=8; factor=1.0; offset=0.0; unit="bool" */
-} can_msg_GR_Software_Status_t;
-
 #define CAN_MSG_GIL_INV_DATA_1_ID 32U
 #define CAN_MSG_GIL_INV_DATA_1_DLC 8U
 #define CAN_MSG_GIL_INV_DATA_1_CYCLE_TIME_MS 0U
@@ -390,6 +450,28 @@ typedef struct {
     uint8_t GIL_Board_Is_Starting; /* start_bit=63; length=8; factor=1.0; offset=0.0; unit="bool" */
 } can_msg_GIL_Software_Status_t;
 
+#define CAN_MSG_GIL_OTA_RSP_ID 1601U
+#define CAN_MSG_GIL_OTA_RSP_DLC 8U
+#define CAN_MSG_GIL_OTA_RSP_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GIL_OTA_RSP_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_GIL_OTA_RSP_SIG_OTA_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_GIL_OTA_RSP_SIG_OTA_ARG_2_FACTOR 1.0f
+
+#define CAN_MSG_GIL_OTA_RSP_SIG_OTA_ARG_3_FACTOR 1.0f
+
+#define CAN_MSG_GIL_OTA_RSP_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Status; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Arg_2; /* start_bit=16; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint8_t OTA_Arg_3; /* start_bit=24; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_GIL_OTA_Rsp_t;
+
 #define CAN_MSG_GIR_INV_DATA_1_ID 48U
 #define CAN_MSG_GIR_INV_DATA_1_DLC 8U
 #define CAN_MSG_GIR_INV_DATA_1_CYCLE_TIME_MS 0U
@@ -455,6 +537,28 @@ typedef struct {
     uint8_t GIR_Pass_Through_Flag; /* start_bit=55; length=8; factor=1.0; offset=0.0; unit="bool" */
     uint8_t GIR_Board_Is_Starting; /* start_bit=63; length=8; factor=1.0; offset=0.0; unit="bool" */
 } can_msg_GIR_Software_Status_t;
+
+#define CAN_MSG_GIR_OTA_RSP_ID 1617U
+#define CAN_MSG_GIR_OTA_RSP_DLC 8U
+#define CAN_MSG_GIR_OTA_RSP_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_GIR_OTA_RSP_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_GIR_OTA_RSP_SIG_OTA_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_GIR_OTA_RSP_SIG_OTA_ARG_2_FACTOR 1.0f
+
+#define CAN_MSG_GIR_OTA_RSP_SIG_OTA_ARG_3_FACTOR 1.0f
+
+#define CAN_MSG_GIR_OTA_RSP_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Status; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Arg_2; /* start_bit=16; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint8_t OTA_Arg_3; /* start_bit=24; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_GIR_OTA_Rsp_t;
 
 #define CAN_MSG_DASH_INPUTS_ID 208U
 #define CAN_MSG_DASH_INPUTS_DLC 8U
@@ -531,6 +635,28 @@ typedef struct {
     uint16_t Slip_Steer_Th; /* start_bit=39; length=16; factor=1.0; offset=0.0; unit="deg" */
 } can_msg_DASH_PID_Tune_2_t;
 
+#define CAN_MSG_DASH_OTA_RSP_ID 1633U
+#define CAN_MSG_DASH_OTA_RSP_DLC 8U
+#define CAN_MSG_DASH_OTA_RSP_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_DASH_OTA_RSP_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_DASH_OTA_RSP_SIG_OTA_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_DASH_OTA_RSP_SIG_OTA_ARG_2_FACTOR 1.0f
+
+#define CAN_MSG_DASH_OTA_RSP_SIG_OTA_ARG_3_FACTOR 1.0f
+
+#define CAN_MSG_DASH_OTA_RSP_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Status; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Arg_2; /* start_bit=16; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint8_t OTA_Arg_3; /* start_bit=24; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_DASH_OTA_Rsp_t;
+
 #define CAN_MSG_GPS_ANGLES_ID 240U
 #define CAN_MSG_GPS_ANGLES_DLC 8U
 #define CAN_MSG_GPS_ANGLES_CYCLE_TIME_MS 0U
@@ -559,6 +685,28 @@ typedef struct {
     uint8_t Lap_Completed_Flag; /* start_bit=7; length=8; factor=1.0; offset=0.0; unit="bool" */
     uint16_t Lap_Count; /* start_bit=15; length=16; factor=1.0; offset=0.0; unit="dec" */
 } can_msg_Lap_Completed_t;
+
+#define CAN_MSG_TELEM_OTA_RSP_ID 1649U
+#define CAN_MSG_TELEM_OTA_RSP_DLC 8U
+#define CAN_MSG_TELEM_OTA_RSP_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_TELEM_OTA_RSP_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_TELEM_OTA_RSP_SIG_OTA_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_TELEM_OTA_RSP_SIG_OTA_ARG_2_FACTOR 1.0f
+
+#define CAN_MSG_TELEM_OTA_RSP_SIG_OTA_ARG_3_FACTOR 1.0f
+
+#define CAN_MSG_TELEM_OTA_RSP_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Status; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Arg_2; /* start_bit=16; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint8_t OTA_Arg_3; /* start_bit=24; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_TELEM_OTA_Rsp_t;
 
 #define CAN_MSG_SBG_ECAN_MSG_STATUS_03_ID 258U
 #define CAN_MSG_SBG_ECAN_MSG_STATUS_03_DLC 6U
@@ -799,47 +947,266 @@ typedef struct {
     uint32_t Value_Bits; /* start_bit=32; length=32; factor=1.0; offset=0.0 */
 } can_msg_BM_Settings_Request_t;
 
-#define CAN_MSG_TIC_SWITCH_SDC_ID 400U
-#define CAN_MSG_TIC_SWITCH_SDC_DLC 8U
-#define CAN_MSG_TIC_SWITCH_SDC_CYCLE_TIME_MS 0U
+#define CAN_MSG_PRG_OTA_BM_CMD_ID 1552U
+#define CAN_MSG_PRG_OTA_BM_CMD_DLC 8U
+#define CAN_MSG_PRG_OTA_BM_CMD_CYCLE_TIME_MS 0U
 
-#define CAN_MSG_TIC_SWITCH_SDC_SIG_CHARGE_SWITCH_FACTOR 1.0f
+#define CAN_MSG_PRG_OTA_BM_CMD_SIG_OTA_OP_FACTOR 1.0f
 
-#define CAN_MSG_TIC_SWITCH_SDC_SIG_SDC_CLOSED_FACTOR 1.0f
+#define CAN_MSG_PRG_OTA_BM_CMD_SIG_OTA_INFO_INDEX_FACTOR 1.0f
 
-#define CAN_MSG_TIC_SWITCH_SDC_SIG_RESERVED_FACTOR 1.0f
-
-typedef struct {
-    uint8_t Charge_Switch; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="bool" */
-    uint8_t SDC_Closed; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="bool" */
-    float Reserved; /* start_bit=16; length=48; factor=1.0; offset=0.0 */
-} can_msg_TIC_Switch_SDC_t;
-
-#define CAN_MSG_TC_CHARGER_FEEDBACK_ID 419385573U
-#define CAN_MSG_TC_CHARGER_FEEDBACK_IS_EXTENDED 1U
-#define CAN_MSG_TC_CHARGER_FEEDBACK_DLC 8U
-#define CAN_MSG_TC_CHARGER_FEEDBACK_CYCLE_TIME_MS 0U
-
-#define CAN_MSG_TC_CHARGER_FEEDBACK_SIG_OUTPUT_VOLTAGE_FACTOR 0.1f
-
-#define CAN_MSG_TC_CHARGER_FEEDBACK_SIG_CURRENT_NEGATIVE_FACTOR 1.0f
-
-#define CAN_MSG_TC_CHARGER_FEEDBACK_SIG_CURRENT_MAGNITUDE_FACTOR 0.1f
-
-#define CAN_MSG_TC_CHARGER_FEEDBACK_SIG_RAW_STATUS_FACTOR 1.0f
-
-#define CAN_MSG_TC_CHARGER_FEEDBACK_SIG_RAW_TEMPERATURE_FACTOR 1.0f
-
-#define CAN_MSG_TC_CHARGER_FEEDBACK_SIG_RESERVED_FEEDBACK_FACTOR 1.0f
+#define CAN_MSG_PRG_OTA_BM_CMD_SIG_OTA_VALUE_FACTOR 1.0f
 
 typedef struct {
-    float Output_Voltage; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="V" */
-    uint8_t Current_Negative; /* start_bit=23; length=1; factor=1.0; offset=0.0; unit="bool" */
-    float Current_Magnitude; /* start_bit=22; length=15; factor=0.1; offset=0.0; unit="A" */
-    uint8_t Raw_Status; /* start_bit=39; length=8; factor=1.0; offset=0.0; unit="bits" */
-    uint8_t Raw_Temperature; /* start_bit=47; length=8; factor=1.0; offset=0.0; unit="raw" */
-    uint16_t Reserved_Feedback; /* start_bit=55; length=16; factor=1.0; offset=0.0; unit="raw" */
-} can_msg_TC_Charger_Feedback_t;
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Info_Index; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PRG_OTA_BM_Cmd_t;
+
+#define CAN_MSG_PRG_OTA_BM_DATA_ID 1554U
+#define CAN_MSG_PRG_OTA_BM_DATA_DLC 8U
+#define CAN_MSG_PRG_OTA_BM_DATA_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_BM_DATA_SIG_OTA_SEQ_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_BM_DATA_SIG_OTA_IMAGE_DATA_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Seq; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="dec" */
+    float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_PRG_OTA_BM_Data_t;
+
+#define CAN_MSG_PRG_OTA_GF_CMD_ID 1568U
+#define CAN_MSG_PRG_OTA_GF_CMD_DLC 8U
+#define CAN_MSG_PRG_OTA_GF_CMD_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_GF_CMD_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GF_CMD_SIG_OTA_INFO_INDEX_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GF_CMD_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Info_Index; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PRG_OTA_GF_Cmd_t;
+
+#define CAN_MSG_PRG_OTA_GF_DATA_ID 1570U
+#define CAN_MSG_PRG_OTA_GF_DATA_DLC 8U
+#define CAN_MSG_PRG_OTA_GF_DATA_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_GF_DATA_SIG_OTA_SEQ_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GF_DATA_SIG_OTA_IMAGE_DATA_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Seq; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="dec" */
+    float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_PRG_OTA_GF_Data_t;
+
+#define CAN_MSG_PRG_OTA_GR_CMD_ID 1584U
+#define CAN_MSG_PRG_OTA_GR_CMD_DLC 8U
+#define CAN_MSG_PRG_OTA_GR_CMD_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_GR_CMD_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GR_CMD_SIG_OTA_INFO_INDEX_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GR_CMD_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Info_Index; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PRG_OTA_GR_Cmd_t;
+
+#define CAN_MSG_PRG_OTA_GR_DATA_ID 1586U
+#define CAN_MSG_PRG_OTA_GR_DATA_DLC 8U
+#define CAN_MSG_PRG_OTA_GR_DATA_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_GR_DATA_SIG_OTA_SEQ_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GR_DATA_SIG_OTA_IMAGE_DATA_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Seq; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="dec" */
+    float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_PRG_OTA_GR_Data_t;
+
+#define CAN_MSG_PRG_OTA_GIL_CMD_ID 1600U
+#define CAN_MSG_PRG_OTA_GIL_CMD_DLC 8U
+#define CAN_MSG_PRG_OTA_GIL_CMD_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_GIL_CMD_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GIL_CMD_SIG_OTA_INFO_INDEX_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GIL_CMD_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Info_Index; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PRG_OTA_GIL_Cmd_t;
+
+#define CAN_MSG_PRG_OTA_GIL_DATA_ID 1602U
+#define CAN_MSG_PRG_OTA_GIL_DATA_DLC 8U
+#define CAN_MSG_PRG_OTA_GIL_DATA_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_GIL_DATA_SIG_OTA_SEQ_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GIL_DATA_SIG_OTA_IMAGE_DATA_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Seq; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="dec" */
+    float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_PRG_OTA_GIL_Data_t;
+
+#define CAN_MSG_PRG_OTA_GIR_CMD_ID 1616U
+#define CAN_MSG_PRG_OTA_GIR_CMD_DLC 8U
+#define CAN_MSG_PRG_OTA_GIR_CMD_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_GIR_CMD_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GIR_CMD_SIG_OTA_INFO_INDEX_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GIR_CMD_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Info_Index; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PRG_OTA_GIR_Cmd_t;
+
+#define CAN_MSG_PRG_OTA_GIR_DATA_ID 1618U
+#define CAN_MSG_PRG_OTA_GIR_DATA_DLC 8U
+#define CAN_MSG_PRG_OTA_GIR_DATA_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_GIR_DATA_SIG_OTA_SEQ_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_GIR_DATA_SIG_OTA_IMAGE_DATA_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Seq; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="dec" */
+    float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_PRG_OTA_GIR_Data_t;
+
+#define CAN_MSG_PRG_OTA_DASH_CMD_ID 1632U
+#define CAN_MSG_PRG_OTA_DASH_CMD_DLC 8U
+#define CAN_MSG_PRG_OTA_DASH_CMD_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_DASH_CMD_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_DASH_CMD_SIG_OTA_INFO_INDEX_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_DASH_CMD_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Info_Index; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PRG_OTA_DASH_Cmd_t;
+
+#define CAN_MSG_PRG_OTA_DASH_DATA_ID 1634U
+#define CAN_MSG_PRG_OTA_DASH_DATA_DLC 8U
+#define CAN_MSG_PRG_OTA_DASH_DATA_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_DASH_DATA_SIG_OTA_SEQ_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_DASH_DATA_SIG_OTA_IMAGE_DATA_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Seq; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="dec" */
+    float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_PRG_OTA_DASH_Data_t;
+
+#define CAN_MSG_PRG_OTA_TELEM_CMD_ID 1648U
+#define CAN_MSG_PRG_OTA_TELEM_CMD_DLC 8U
+#define CAN_MSG_PRG_OTA_TELEM_CMD_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_TELEM_CMD_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_TELEM_CMD_SIG_OTA_INFO_INDEX_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_TELEM_CMD_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Info_Index; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PRG_OTA_TELEM_Cmd_t;
+
+#define CAN_MSG_PRG_OTA_TELEM_DATA_ID 1650U
+#define CAN_MSG_PRG_OTA_TELEM_DATA_DLC 8U
+#define CAN_MSG_PRG_OTA_TELEM_DATA_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_TELEM_DATA_SIG_OTA_SEQ_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_TELEM_DATA_SIG_OTA_IMAGE_DATA_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Seq; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="dec" */
+    float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_PRG_OTA_TELEM_Data_t;
+
+#define CAN_MSG_PRG_OTA_PDM_CMD_ID 1680U
+#define CAN_MSG_PRG_OTA_PDM_CMD_DLC 8U
+#define CAN_MSG_PRG_OTA_PDM_CMD_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_PDM_CMD_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_PDM_CMD_SIG_OTA_INFO_INDEX_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_PDM_CMD_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Info_Index; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PRG_OTA_PDM_Cmd_t;
+
+#define CAN_MSG_PRG_OTA_PDM_DATA_ID 1682U
+#define CAN_MSG_PRG_OTA_PDM_DATA_DLC 8U
+#define CAN_MSG_PRG_OTA_PDM_DATA_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_PDM_DATA_SIG_OTA_SEQ_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_PDM_DATA_SIG_OTA_IMAGE_DATA_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Seq; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="dec" */
+    float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_PRG_OTA_PDM_Data_t;
+
+#define CAN_MSG_PRG_OTA_TT_CMD_ID 1696U
+#define CAN_MSG_PRG_OTA_TT_CMD_DLC 8U
+#define CAN_MSG_PRG_OTA_TT_CMD_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_TT_CMD_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_TT_CMD_SIG_OTA_INFO_INDEX_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_TT_CMD_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Info_Index; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PRG_OTA_TT_Cmd_t;
+
+#define CAN_MSG_PRG_OTA_TT_DATA_ID 1698U
+#define CAN_MSG_PRG_OTA_TT_DATA_DLC 8U
+#define CAN_MSG_PRG_OTA_TT_DATA_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PRG_OTA_TT_DATA_SIG_OTA_SEQ_FACTOR 1.0f
+
+#define CAN_MSG_PRG_OTA_TT_DATA_SIG_OTA_IMAGE_DATA_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Seq; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="dec" */
+    float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
+} can_msg_PRG_OTA_TT_Data_t;
 
 #define CAN_MSG_TTRL_TEMPERATURE_ID 192U
 #define CAN_MSG_TTRL_TEMPERATURE_DLC 8U
