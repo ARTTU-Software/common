@@ -98,6 +98,16 @@ typedef struct {
 } can_board_Programming_t;
 
 typedef struct {
+    can_msg_PDM_Currents_U3_t PDM_Currents_U3;
+    can_msg_PDM_Currents_U4_t PDM_Currents_U4;
+    can_msg_PDM_Currents_U5_t PDM_Currents_U5;
+    can_msg_PDM_Current_Sum_t PDM_Current_Sum;
+    can_msg_PDM_Status_t PDM_Status;
+    can_msg_PDM_Driver_Temps_t PDM_Driver_Temps;
+    can_msg_PDM_OTA_Rsp_t PDM_OTA_Rsp;
+} can_board_PDM_t;
+
+typedef struct {
     can_msg_TTRL_Temperature_t TTRL_Temperature;
     can_msg_TTRR_Temperature_t TTRR_Temperature;
     can_msg_TTFL_Temperature_t TTFL_Temperature;

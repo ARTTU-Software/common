@@ -1208,6 +1208,142 @@ typedef struct {
     float OTA_Image_Data; /* start_bit=8; length=56; factor=1.0; offset=0.0; unit="hex" */
 } can_msg_PRG_OTA_TT_Data_t;
 
+#define CAN_MSG_PDM_CURRENTS_U3_ID 144U
+#define CAN_MSG_PDM_CURRENTS_U3_DLC 8U
+#define CAN_MSG_PDM_CURRENTS_U3_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PDM_CURRENTS_U3_SIG_PDM_MOTOR_FAN_I_FACTOR 0.001f
+
+#define CAN_MSG_PDM_CURRENTS_U3_SIG_PDM_MOTOR_PUMP_I_FACTOR 0.001f
+
+#define CAN_MSG_PDM_CURRENTS_U3_SIG_PDM_BAT_FANS_OUTER_I_FACTOR 0.001f
+
+#define CAN_MSG_PDM_CURRENTS_U3_SIG_PDM_BAT_FANS_MIDOUTER_I_FACTOR 0.001f
+
+typedef struct {
+    float PDM_Motor_Fan_I; /* start_bit=7; length=16; factor=0.001; offset=0.0; unit="A" */
+    float PDM_Motor_Pump_I; /* start_bit=23; length=16; factor=0.001; offset=0.0; unit="A" */
+    float PDM_Bat_Fans_Outer_I; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="A" */
+    float PDM_Bat_Fans_MidOuter_I; /* start_bit=55; length=16; factor=0.001; offset=0.0; unit="A" */
+} can_msg_PDM_Currents_U3_t;
+
+#define CAN_MSG_PDM_CURRENTS_U4_ID 145U
+#define CAN_MSG_PDM_CURRENTS_U4_DLC 8U
+#define CAN_MSG_PDM_CURRENTS_U4_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PDM_CURRENTS_U4_SIG_PDM_BMS_MASTER_I_FACTOR 0.001f
+
+#define CAN_MSG_PDM_CURRENTS_U4_SIG_PDM_BAT_FANS_MID_I_FACTOR 0.001f
+
+#define CAN_MSG_PDM_CURRENTS_U4_SIG_PDM_GATEWAY_FRONT_I_FACTOR 0.001f
+
+#define CAN_MSG_PDM_CURRENTS_U4_SIG_PDM_GATEWAY_REAR_I_FACTOR 0.001f
+
+typedef struct {
+    float PDM_BMS_Master_I; /* start_bit=7; length=16; factor=0.001; offset=0.0; unit="A" */
+    float PDM_Bat_Fans_Mid_I; /* start_bit=23; length=16; factor=0.001; offset=0.0; unit="A" */
+    float PDM_Gateway_Front_I; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="A" */
+    float PDM_Gateway_Rear_I; /* start_bit=55; length=16; factor=0.001; offset=0.0; unit="A" */
+} can_msg_PDM_Currents_U4_t;
+
+#define CAN_MSG_PDM_CURRENTS_U5_ID 146U
+#define CAN_MSG_PDM_CURRENTS_U5_DLC 8U
+#define CAN_MSG_PDM_CURRENTS_U5_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PDM_CURRENTS_U5_SIG_PDM_DASHBOARD_I_FACTOR 0.001f
+
+#define CAN_MSG_PDM_CURRENTS_U5_SIG_PDM_TELEMETRY_I_FACTOR 0.001f
+
+#define CAN_MSG_PDM_CURRENTS_U5_SIG_PDM_INS_I_FACTOR 0.001f
+
+#define CAN_MSG_PDM_CURRENTS_U5_SIG_PDM_SPARE_I_FACTOR 0.001f
+
+typedef struct {
+    float PDM_Dashboard_I; /* start_bit=7; length=16; factor=0.001; offset=0.0; unit="A" */
+    float PDM_Telemetry_I; /* start_bit=23; length=16; factor=0.001; offset=0.0; unit="A" */
+    float PDM_INS_I; /* start_bit=39; length=16; factor=0.001; offset=0.0; unit="A" */
+    float PDM_Spare_I; /* start_bit=55; length=16; factor=0.001; offset=0.0; unit="A" */
+} can_msg_PDM_Currents_U5_t;
+
+#define CAN_MSG_PDM_CURRENT_SUM_ID 147U
+#define CAN_MSG_PDM_CURRENT_SUM_DLC 8U
+#define CAN_MSG_PDM_CURRENT_SUM_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PDM_CURRENT_SUM_SIG_PDM_TOTAL_CURRENT_FACTOR 0.01f
+
+#define CAN_MSG_PDM_CURRENT_SUM_SIG_PDM_RESERVED_2_7_FACTOR 1.0f
+
+typedef struct {
+    float PDM_Total_Current; /* start_bit=7; length=16; factor=0.01; offset=0.0; unit="A" */
+    float PDM_Reserved_2_7; /* start_bit=23; length=48; factor=1.0; offset=0.0 */
+} can_msg_PDM_Current_Sum_t;
+
+#define CAN_MSG_PDM_STATUS_ID 148U
+#define CAN_MSG_PDM_STATUS_DLC 8U
+#define CAN_MSG_PDM_STATUS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PDM_STATUS_SIG_PDM_OUTPUT_STATE_FACTOR 1.0f
+
+#define CAN_MSG_PDM_STATUS_SIG_PDM_OUTPUT_FAULT_FACTOR 1.0f
+
+#define CAN_MSG_PDM_STATUS_SIG_PDM_U3_DRIVER_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_PDM_STATUS_SIG_PDM_U4_DRIVER_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_PDM_STATUS_SIG_PDM_U5_DRIVER_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_PDM_STATUS_SIG_PDM_WARM_RESET_FACTOR 1.0f
+
+typedef struct {
+    uint16_t PDM_Output_State; /* start_bit=7; length=16; factor=1.0; offset=0.0; unit="bits" */
+    uint16_t PDM_Output_Fault; /* start_bit=23; length=16; factor=1.0; offset=0.0; unit="bits" */
+    uint8_t PDM_U3_Driver_Status; /* start_bit=39; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t PDM_U4_Driver_Status; /* start_bit=47; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t PDM_U5_Driver_Status; /* start_bit=55; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t PDM_Warm_Reset; /* start_bit=63; length=8; factor=1.0; offset=0.0; unit="bool" */
+} can_msg_PDM_Status_t;
+
+#define CAN_MSG_PDM_DRIVER_TEMPS_ID 149U
+#define CAN_MSG_PDM_DRIVER_TEMPS_DLC 8U
+#define CAN_MSG_PDM_DRIVER_TEMPS_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PDM_DRIVER_TEMPS_SIG_PDM_U3_CASE_TEMP_FACTOR 0.1f
+
+#define CAN_MSG_PDM_DRIVER_TEMPS_SIG_PDM_U4_CASE_TEMP_FACTOR 0.1f
+
+#define CAN_MSG_PDM_DRIVER_TEMPS_SIG_PDM_U5_CASE_TEMP_FACTOR 0.1f
+
+#define CAN_MSG_PDM_DRIVER_TEMPS_SIG_PDM_RESERVED_6_7_FACTOR 1.0f
+
+typedef struct {
+    float PDM_U3_Case_Temp; /* start_bit=7; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float PDM_U4_Case_Temp; /* start_bit=23; length=16; factor=0.1; offset=0.0; unit="degC" */
+    float PDM_U5_Case_Temp; /* start_bit=39; length=16; factor=0.1; offset=0.0; unit="degC" */
+    uint16_t PDM_Reserved_6_7; /* start_bit=55; length=16; factor=1.0; offset=0.0 */
+} can_msg_PDM_Driver_Temps_t;
+
+#define CAN_MSG_PDM_OTA_RSP_ID 1681U
+#define CAN_MSG_PDM_OTA_RSP_DLC 8U
+#define CAN_MSG_PDM_OTA_RSP_CYCLE_TIME_MS 0U
+
+#define CAN_MSG_PDM_OTA_RSP_SIG_OTA_OP_FACTOR 1.0f
+
+#define CAN_MSG_PDM_OTA_RSP_SIG_OTA_STATUS_FACTOR 1.0f
+
+#define CAN_MSG_PDM_OTA_RSP_SIG_OTA_ARG_2_FACTOR 1.0f
+
+#define CAN_MSG_PDM_OTA_RSP_SIG_OTA_ARG_3_FACTOR 1.0f
+
+#define CAN_MSG_PDM_OTA_RSP_SIG_OTA_VALUE_FACTOR 1.0f
+
+typedef struct {
+    uint8_t OTA_Op; /* start_bit=0; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Status; /* start_bit=8; length=8; factor=1.0; offset=0.0; unit="enum" */
+    uint8_t OTA_Arg_2; /* start_bit=16; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint8_t OTA_Arg_3; /* start_bit=24; length=8; factor=1.0; offset=0.0; unit="raw" */
+    uint32_t OTA_Value; /* start_bit=32; length=32; factor=1.0; offset=0.0; unit="raw" */
+} can_msg_PDM_OTA_Rsp_t;
+
 #define CAN_MSG_TTRL_TEMPERATURE_ID 192U
 #define CAN_MSG_TTRL_TEMPERATURE_DLC 8U
 #define CAN_MSG_TTRL_TEMPERATURE_CYCLE_TIME_MS 0U

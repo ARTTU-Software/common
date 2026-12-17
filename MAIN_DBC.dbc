@@ -8,7 +8,7 @@ NS_ :
 
 BS_:
 
-BU_: Gateway_Front Gateway_Rear BMS_Master GI_Left GI_Right Dashboard Telemetry INS Programming Tyre_Temp
+BU_: Gateway_Front Gateway_Rear BMS_Master GI_Left GI_Right Dashboard Telemetry INS Programming PDM Tyre_Temp
 
 BO_ 160 GF_Wheel_Sensors: 8 Gateway_Front
  SG_ Wheel_Speed_FR : 7|16@0+ (1.0, 0.0) [0.0|8000.0] "rpm" Telemetry,GI_Left,GI_Right,BMS_Master
@@ -389,6 +389,49 @@ BO_ 1698 PRG_OTA_TT_Data: 8 Programming
  SG_ OTA_Seq : 0|8@1+ (1.0, 0.0) [0.0|63.0] "dec" Tyre_Temp
  SG_ OTA_Image_Data : 8|56@1+ (1.0, 0.0) [0.0|7.205759403792794e+16] "hex" Tyre_Temp
 
+BO_ 144 PDM_Currents_U3: 8 PDM
+ SG_ PDM_Motor_Fan_I : 7|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+ SG_ PDM_Motor_Pump_I : 23|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+ SG_ PDM_Bat_Fans_Outer_I : 39|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+ SG_ PDM_Bat_Fans_MidOuter_I : 55|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+
+BO_ 145 PDM_Currents_U4: 8 PDM
+ SG_ PDM_BMS_Master_I : 7|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+ SG_ PDM_Bat_Fans_Mid_I : 23|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+ SG_ PDM_Gateway_Front_I : 39|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+ SG_ PDM_Gateway_Rear_I : 55|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+
+BO_ 146 PDM_Currents_U5: 8 PDM
+ SG_ PDM_Dashboard_I : 7|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+ SG_ PDM_Telemetry_I : 23|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+ SG_ PDM_INS_I : 39|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+ SG_ PDM_Spare_I : 55|16@0+ (0.001, 0.0) [0.0|65.535] "A" Telemetry
+
+BO_ 147 PDM_Current_Sum: 8 PDM
+ SG_ PDM_Total_Current : 7|16@0+ (0.01, 0.0) [0.0|655.35] "A" Telemetry
+ SG_ PDM_Reserved_2_7 : 23|48@0+ (1.0, 0.0) [0.0|0.0] "" Telemetry
+
+BO_ 148 PDM_Status: 8 PDM
+ SG_ PDM_Output_State : 7|16@0+ (1.0, 0.0) [0.0|4095.0] "bits" Telemetry
+ SG_ PDM_Output_Fault : 23|16@0+ (1.0, 0.0) [0.0|4095.0] "bits" Telemetry
+ SG_ PDM_U3_Driver_Status : 39|8@0+ (1.0, 0.0) [0.0|3.0] "enum" Telemetry
+ SG_ PDM_U4_Driver_Status : 47|8@0+ (1.0, 0.0) [0.0|3.0] "enum" Telemetry
+ SG_ PDM_U5_Driver_Status : 55|8@0+ (1.0, 0.0) [0.0|3.0] "enum" Telemetry
+ SG_ PDM_Warm_Reset : 63|8@0+ (1.0, 0.0) [0.0|1.0] "bool" Telemetry
+
+BO_ 149 PDM_Driver_Temps: 8 PDM
+ SG_ PDM_U3_Case_Temp : 7|16@0- (0.1, 0.0) [-40.0|200.0] "degC" Telemetry
+ SG_ PDM_U4_Case_Temp : 23|16@0- (0.1, 0.0) [-40.0|200.0] "degC" Telemetry
+ SG_ PDM_U5_Case_Temp : 39|16@0- (0.1, 0.0) [-40.0|200.0] "degC" Telemetry
+ SG_ PDM_Reserved_6_7 : 55|16@0+ (1.0, 0.0) [0.0|0.0] "" Telemetry
+
+BO_ 1681 PDM_OTA_Rsp: 8 PDM
+ SG_ OTA_Op : 0|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Status : 8|8@1+ (1.0, 0.0) [0.0|255.0] "enum" Programming
+ SG_ OTA_Arg_2 : 16|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Arg_3 : 24|8@1+ (1.0, 0.0) [0.0|255.0] "raw" Programming
+ SG_ OTA_Value : 32|32@1+ (1.0, 0.0) [0.0|4294967295.0] "raw" Programming
+
 BO_ 192 TTRL_Temperature: 8 Tyre_Temp
  SG_ TT_RL_Zone1 : 7|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
  SG_ TT_RL_Zone2 : 23|16@0- (0.1, 0.0) [-40.0|300.0] "degC" Telemetry
@@ -439,6 +482,12 @@ BA_ "GenMsgCycleTime" BO_ 311 20;
 BA_ "GenMsgCycleTime" BO_ 313 20;
 BA_ "GenMsgCycleTime" BO_ 372 200;
 BA_ "GenMsgCycleTime" BO_ 374 200;
+BA_ "GenMsgCycleTime" BO_ 144 100;
+BA_ "GenMsgCycleTime" BO_ 145 100;
+BA_ "GenMsgCycleTime" BO_ 146 100;
+BA_ "GenMsgCycleTime" BO_ 147 100;
+BA_ "GenMsgCycleTime" BO_ 148 100;
+BA_ "GenMsgCycleTime" BO_ 149 1000;
 BA_ "GenMsgCycleTime" BO_ 192 100;
 BA_ "GenMsgCycleTime" BO_ 193 100;
 BA_ "GenMsgCycleTime" BO_ 194 100;
@@ -479,3 +528,9 @@ VAL_ 208 Telemetry_UDP_Toggle 0 "OFF" 1 "ON" ;
 VAL_ 208 Slip_Control_On_Off 0 "OFF" 1 "ON" ;
 VAL_ 1633 OTA_Op 1 "PING" 2 "INFO" 3 "START" 4 "DATA_ACK" 5 "END" 6 "ABORT" 7 "RESET" 8 "STATUS" 16 "ENTER" ;
 VAL_ 1633 OTA_Status 0 "OK" 1 "ERR_STATE" 2 "ERR_SIZE" 3 "ERR_ERASE" 4 "ERR_WRITE" 5 "ERR_VERIFY" 6 "ERR_CRC" 7 "ERR_VECTOR" 8 "ERR_SEQ" 9 "ERR_NOT_SAFE" 10 "ERR_UNKNOWN_OP" 11 "ERR_ARG" 12 "ERR_INCOMPLETE" ;
+VAL_ 148 PDM_U3_Driver_Status 0 "NORMAL" 1 "FAIL_SAFE" 2 "RESET_REINIT" 3 "SPI_ERROR" ;
+VAL_ 148 PDM_U4_Driver_Status 0 "NORMAL" 1 "FAIL_SAFE" 2 "RESET_REINIT" 3 "SPI_ERROR" ;
+VAL_ 148 PDM_U5_Driver_Status 0 "NORMAL" 1 "FAIL_SAFE" 2 "RESET_REINIT" 3 "SPI_ERROR" ;
+VAL_ 148 PDM_Warm_Reset 0 "COLD_START" 1 "WARM_RESET" ;
+VAL_ 1681 OTA_Op 1 "PING" 2 "INFO" 3 "START" 4 "DATA_ACK" 5 "END" 6 "ABORT" 7 "RESET" 8 "STATUS" 16 "ENTER" ;
+VAL_ 1681 OTA_Status 0 "OK" 1 "ERR_STATE" 2 "ERR_SIZE" 3 "ERR_ERASE" 4 "ERR_WRITE" 5 "ERR_VERIFY" 6 "ERR_CRC" 7 "ERR_VECTOR" 8 "ERR_SEQ" 9 "ERR_NOT_SAFE" 10 "ERR_UNKNOWN_OP" 11 "ERR_ARG" 12 "ERR_INCOMPLETE" ;
