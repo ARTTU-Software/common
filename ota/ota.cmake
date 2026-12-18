@@ -35,6 +35,16 @@ function(ota_add_app target)
     # header there: flashing the .elf (CubeProgrammer, debugger) then writes that header into
     # the OTA meta page. --nmagic turns page alignment off; the .bin is the same either way.
     target_link_options(${target} PRIVATE "LINKER:--nmagic")
+    # Keep the OTA_IMAGE_TAG_DEFINE() record under --gc-sections (nothing references it;
+    # the host tool reads it from the .bin). No error if the app does not define it.
+    target_link_options(${target} PRIVATE "LINKER:--undefined=ota_image_tag")
+    # Raw image for OTA next to the .elf (<name>.bin), rebuilt with every link so it can
+    # never be older than the .elf. The VS Code extension and ota_flash.py look for it there.
+    add_custom_command(TARGET ${target} POST_BUILD
+        COMMAND ${CMAKE_OBJCOPY} -O binary $<TARGET_FILE:${target}>
+                $<TARGET_FILE_DIR:${target}>/$<TARGET_FILE_BASE_NAME:${target}>.bin
+        COMMENT "OTA image $<TARGET_FILE_BASE_NAME:${target}>.bin"
+        VERBATIM)
 endfunction()
 
 function(ota_add_bootloader target)

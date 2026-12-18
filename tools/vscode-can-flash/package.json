@@ -1,0 +1,218 @@
+{
+  "name": "arttu-can-flash",
+  "displayName": "ART TU CAN Flash",
+  "description": "Build and flash ART TU STM32 boards over the car's CAN bus (OTA bootloader) with the CAN adapter of your choice.",
+  "version": "0.3.0",
+  "publisher": "arttu-software",
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ARTTU-Software/common.git",
+    "directory": "tools/vscode-can-flash"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["stm32", "can", "ota", "bootloader", "flash"],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/ota/tools/ota_flash.py",
+    "workspaceContains:CMakePresets.json",
+    "workspaceContains:*/CMakePresets.json"
+  ],
+  "contributes": {
+    "commands": [
+      { "command": "arttuCan.buildAndFlash", "title": "Build and flash over CAN", "category": "ART TU", "icon": "$(zap)" },
+      { "command": "arttuCan.flash", "title": "Flash over CAN without building", "category": "ART TU" },
+      { "command": "arttuCan.flashCatch", "title": "Flash over CAN, catching the bootloader at power-up", "category": "ART TU" },
+      { "command": "arttuCan.flashAll", "title": "Build and flash several boards", "category": "ART TU" },
+      { "command": "arttuCan.selectAdapter", "title": "Select CAN adapter", "category": "ART TU", "icon": "$(plug)" },
+      { "command": "arttuCan.selectTarget", "title": "Pick board to flash", "category": "ART TU", "icon": "$(circuit-board)" },
+      { "command": "arttuCan.addBoard", "title": "Add a board", "category": "ART TU", "icon": "$(add)" },
+      { "command": "arttuCan.saveBoards", "title": "Save the board list to settings", "category": "ART TU", "icon": "$(save)" },
+      { "command": "arttuCan.refreshBoards", "title": "Find boards again", "category": "ART TU", "icon": "$(refresh)" },
+      { "command": "arttuCan.selectBoardItem", "title": "Select board", "category": "ART TU" },
+      { "command": "arttuCan.flashBoardItem", "title": "Build and flash", "category": "ART TU", "icon": "$(zap)" },
+      { "command": "arttuCan.flashBoardItemNoBuild", "title": "Flash without building", "category": "ART TU" },
+      { "command": "arttuCan.openBoardFolder", "title": "Open board repo in new window", "category": "ART TU" },
+      { "command": "arttuCan.scan", "title": "Scan CAN bus for nodes", "category": "ART TU", "icon": "$(refresh)" },
+      { "command": "arttuCan.info", "title": "Show bootloader info", "category": "ART TU" },
+      { "command": "arttuCan.enterBootloader", "title": "Enter bootloader", "category": "ART TU" },
+      { "command": "arttuCan.reset", "title": "Start application", "category": "ART TU" },
+      { "command": "arttuCan.flashNode", "title": "Build and flash this node", "category": "ART TU" },
+      { "command": "arttuCan.cancel", "title": "Cancel CAN operation", "category": "ART TU" },
+      { "command": "arttuCan.showLog", "title": "Show CAN flash log", "category": "ART TU" },
+      { "command": "arttuCan.installDependencies", "title": "Reinstall Python environment for CAN flashing", "category": "ART TU" }
+    ],
+    "keybindings": [
+      { "command": "arttuCan.buildAndFlash", "key": "ctrl+alt+u", "mac": "cmd+alt+u", "when": "arttuCan.active" }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "arttuCan",
+        "required": ["task"],
+        "properties": { "task": { "type": "string", "description": "Configure or build step run before flashing." } }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "arttuCan", "title": "ART TU CAN", "icon": "media/can.svg" }
+      ]
+    },
+    "views": {
+      "arttuCan": [
+        { "id": "arttuCan.boards", "name": "Boards" },
+        { "id": "arttuCan.nodes", "name": "CAN bus" }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "arttuCan.boards",
+        "contents": "No board repos found in this folder.\nOpen a board repo, or the folder that holds all of them (for example \"ARTTU Software Dev\"), and the boards show up here by themselves.\n[Add a board](command:arttuCan.addBoard)\n[Find boards again](command:arttuCan.refreshBoards)"
+      },
+      {
+        "view": "arttuCan.nodes",
+        "contents": "Plug in the CAN adapter and power the car's CAN bus, then scan to see which nodes answer.\n[Scan bus](command:arttuCan.scan)\n[Select CAN adapter](command:arttuCan.selectAdapter)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "arttuCan.buildAndFlash", "when": "view == arttuCan.boards", "group": "navigation@0" },
+        { "command": "arttuCan.addBoard", "when": "view == arttuCan.boards", "group": "navigation@1" },
+        { "command": "arttuCan.refreshBoards", "when": "view == arttuCan.boards", "group": "navigation@2" },
+        { "command": "arttuCan.saveBoards", "when": "view == arttuCan.boards && arttuCan.hasBoards", "group": "1_list@1" },
+        { "command": "arttuCan.flashAll", "when": "view == arttuCan.boards && arttuCan.hasBoards", "group": "1_list@2" },
+        { "command": "arttuCan.scan", "when": "view == arttuCan.nodes", "group": "navigation@1" },
+        { "command": "arttuCan.selectAdapter", "when": "view == arttuCan.nodes", "group": "navigation@2" }
+      ],
+      "view/item/context": [
+        { "command": "arttuCan.flashBoardItem", "when": "view == arttuCan.boards && viewItem == board", "group": "inline" },
+        { "command": "arttuCan.flashBoardItem", "when": "view == arttuCan.boards && viewItem == board", "group": "1_flash@1" },
+        { "command": "arttuCan.flashBoardItemNoBuild", "when": "view == arttuCan.boards && viewItem == board", "group": "1_flash@2" },
+        { "command": "arttuCan.openBoardFolder", "when": "view == arttuCan.boards && viewItem == board", "group": "2_open@1" },
+        { "command": "arttuCan.flashNode", "when": "view == arttuCan.nodes && viewItem == node.target", "group": "1_flash@1" },
+        { "command": "arttuCan.info", "when": "view == arttuCan.nodes && viewItem =~ /^node/", "group": "2_node@1" },
+        { "command": "arttuCan.enterBootloader", "when": "view == arttuCan.nodes && viewItem =~ /^node/", "group": "2_node@2" },
+        { "command": "arttuCan.reset", "when": "view == arttuCan.nodes && viewItem =~ /^node/", "group": "2_node@3" }
+      ],
+      "commandPalette": [
+        { "command": "arttuCan.flashNode", "when": "false" },
+        { "command": "arttuCan.selectBoardItem", "when": "false" },
+        { "command": "arttuCan.flashBoardItem", "when": "false" },
+        { "command": "arttuCan.flashBoardItemNoBuild", "when": "false" },
+        { "command": "arttuCan.openBoardFolder", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "ART TU CAN Flash",
+      "properties": {
+        "arttuCan.boards": {
+          "type": "array",
+          "scope": "window",
+          "markdownDescription": "Boards to offer when you open the folder that holds the board repos (for example `ARTTU Software Dev`). Empty: found automatically (each repo's `arttuCan.targets`, else its folder name). **ART TU: Save the board list to settings** fills this in from what was found, so you only edit it.",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": ["path", "node"],
+            "properties": {
+              "path": { "type": "string", "description": "Repo folder, relative to the opened folder (for example ECU) or absolute." },
+              "node": { "type": "string", "enum": ["ECU", "GF", "GR", "GIL", "GIR", "DASH", "TELEM", "LVSOC", "PDM", "TEMP"], "description": "CAN node ID name the board flashes." },
+              "name": { "type": "string", "description": "Name shown in the lists. Empty: the folder name." },
+              "preset": { "type": "string", "description": "CMake build preset. Empty: CMake Tools' active preset, else the repo's first." },
+              "binary": { "type": "string", "description": "Image to flash. Empty: the .bin next to the .elf in the preset's build folder." }
+            }
+          },
+          "examples": [
+            [
+              { "path": "ECU", "node": "ECU" },
+              { "path": "Telemetry", "node": "TELEM" },
+              { "path": "CAN-Gateway", "node": "GF", "preset": "Debug-GF" },
+              { "path": "CAN-Gateway", "node": "GR", "preset": "Debug-GR" }
+            ]
+          ]
+        },
+        "arttuCan.targets": {
+          "type": "array",
+          "scope": "resource",
+          "markdownDescription": "Nodes this repository builds firmware for. Commit this in `.vscode/settings.json`. One entry for most boards; Gateway and GI list one per side, each with the CMake build preset that builds that side.",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": ["node"],
+            "properties": {
+              "node": { "type": "string", "enum": ["ECU", "GF", "GR", "GIL", "GIR", "DASH", "TELEM", "LVSOC", "PDM", "TEMP"] },
+              "preset": { "type": "string", "description": "CMake build preset. Empty: the active CMake Tools preset." },
+              "binary": { "type": "string", "description": "Image to flash. Empty: the .bin next to the .elf in the preset's build directory. ${workspaceFolder} and ${buildDir} are expanded." }
+            }
+          },
+          "examples": [
+            [{ "node": "ECU" }],
+            [{ "node": "GF", "preset": "Debug-GF" }, { "node": "GR", "preset": "Debug-GR" }]
+          ]
+        },
+        "arttuCan.adapter": {
+          "type": ["object", "null"],
+          "scope": "machine",
+          "default": null,
+          "markdownDescription": "CAN adapter on this computer. Empty: picked automatically when exactly one CANable is plugged in, else asked (**ART TU: Select CAN adapter**). Machine setting: never committed with the repo.",
+          "properties": {
+            "interface": { "type": "string", "description": "python-can interface: slcan, pcan, gs_usb, kvaser, socketcan, ..." },
+            "channel": { "type": "string", "description": "python-can channel: COM6, /dev/tty.usbmodem1, PCAN_USBBUS1, can0, ... or 'auto' for a CANable" },
+            "args": { "type": "object", "description": "Extra python-can Bus arguments (e.g. gs_usb index)." }
+          }
+        },
+        "arttuCan.bitrate": {
+          "type": "number",
+          "default": 500000,
+          "scope": "resource",
+          "description": "CAN bitrate in bit/s."
+        },
+        "arttuCan.buildBeforeFlash": {
+          "type": "boolean",
+          "default": true,
+          "description": "Build the target's CMake preset before flashing."
+        },
+        "arttuCan.requireImageTag": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "markdownDescription": "Refuse images without an `OTA_IMAGE_TAG_DEFINE()` board tag. Turn on once every board defines the tag."
+        },
+        "arttuCan.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Leave empty: the extension keeps its own Python environment with python-can and friends, created on first use. Set only to use your own interpreter (it must have `ota/tools/requirements.txt` installed)."
+        },
+        "arttuCan.toolPath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "Path to `ota_flash.py`. Empty: the repo's own copy in the common submodule (`Drivers/common/ota/tools/ota_flash.py`), so the tool always matches the bootloader that repo was built with."
+        },
+        "arttuCan.cmakePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "CMake executable for builds outside CMake Tools (other presets than the active one). Empty: `cmake.cmakePath`, else `cmake`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "lint": "tsc -p . --noEmit",
+    "test": "npm run compile && node --test \"out/test/*.test.js\"",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}

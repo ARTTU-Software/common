@@ -29,6 +29,8 @@
 #error "Define OTA_BOARD_NODE_ID (OTA_NODE_GF or OTA_NODE_GR) before including ota_board_gateway.h"
 #endif
 
+#define OTA_BOARD_NAME           "Gateway"     /* ota_image_tag.h, max 15 chars */
+
 #define OTA_BOARD_META_ADDR      0x08006000U   /* START marker + COMMIT record, own erase unit */
 #define OTA_BOARD_APP_START      0x08006800U
 #define OTA_BOARD_APP_END        0x0801F800U   /* exclusive: the EEPROM page starts here */
